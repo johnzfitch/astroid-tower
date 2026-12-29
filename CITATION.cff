@@ -10,6 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0007-7953-1531"
 version: 1.0.0
 date-released: 2026-12-28
+doi: 10.5281/zenodo.25740814
 repository-code: "https://github.com/johnzfitch/astroid-tower"
 license:
   - CC-BY-4.0
@@ -24,6 +25,7 @@ keywords:
   - "history of mathematics"
 preferred-citation:
   type: article
+  doi: 10.5281/zenodo.25740814
   title: "The Astroid Tower: Lamé's envelope law, harmonic index composition, and the classical architecture of a four-cusped curve"
   authors:
     - family-names: Fitch
