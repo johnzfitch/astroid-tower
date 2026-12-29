@@ -1,0 +1,12 @@
+PASS J_+ expansion
+PASS pi-degree floor(n/2), algebraic factor
+PASS chamber sum, t>0, any real u
+PASS clothoid kernel lemma
+PASS Mordell at t=iy, |u|<1/2
+  PV error at K=100,200,400: ['0.000792', '0.000397', '0.000199']
+PASS wall decomposition (error ->0)
+PASS u''+u=(n+1)u^(2n+1)
+PASS astroid h even harmonic; orbiform h(f)+h(f+pi) const
+PASS m=3/2, 1/2: same curve
+PASS m=2/3: different curves; plus symmetric under swap, minus not
+PASS m=1/3: y->-y

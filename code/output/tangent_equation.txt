@@ -1,0 +1,7 @@
+ladder: both ends on the line y cos tau - x sin tau = -sin(2 tau)/2 at tau = -phi: True
+envelope is the astroid (cos^3 phi, sin^3 phi) at tau = -phi: True
+f'(tau - pi/2) = cos(2 tau) = 2 f(tau - pi/4): True
+it is the curve of the centers of curvature: True
+turn by beta: True
+f = -sin(k tau): f'(tau - pi/2) = k f(tau - pi/2 + pi/(2k)): True
+three cusps: f(tau) = -sin(3*tau)/3 | tangent direction ok: True

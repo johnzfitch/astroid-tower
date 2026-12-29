@@ -1,0 +1,13 @@
+m=2, n=1:  mu = 2/3   harmonic-law verified at 3 points: True
+m=2/3, n=1:  mu = 2/5   harmonic-law verified at 3 points: True
+m=2/5, n=1:  mu = 2/7   harmonic-law verified at 3 points: True
+m=3, n=1:  mu = 3/4   harmonic-law verified at 3 points: True
+m=2, n=2:  mu = 1   harmonic-law verified at 3 points: True
+
+Tower as envelope orbit: 1/p_{k+1} = 1/p_k + 1, starting p_0 = 2:
+  k=0:  p_k = 2
+  k=1:  p_k = 2/3
+  k=2:  p_k = 2/5
+  k=3:  p_k = 2/7
+  k=4:  p_k = 2/9
+  k=5:  p_k = 2/11

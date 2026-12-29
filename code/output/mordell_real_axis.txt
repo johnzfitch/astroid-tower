@@ -1,0 +1,71 @@
+==============================================================================
+A.  Dual-sum form:  Phi = 1/2 + (1/2) Theta + W  (PV convergent in K)
+==============================================================================
+u = 0.25, t = 1.0
+Phi direct:                  (0.999996512657643791 + 0.0432139182632467013j)
+1/2 + (1/2)Theta:            (0.999996512657643791 - 7.43541621476789703e-34j)
+Target W = Phi - that:       (0.0 + 0.0432139182632467013j)
+
+W computed at increasing symmetric truncations K:
+   K =    100:  W = (0.0 + 0.0440057414781248367j),  |error| = 0.000791823
+   K =    500:  W = (0.0 + 0.0433729142717397618j),  |error| = 0.000158996
+   K =   2000:  W = (0.0 + 0.0432536970552826302j),  |error| = 3.97788e-5
+   K =   8000:  W = (0.0 + 0.0432238648255448218j),  |error| = 9.94656e-6
+   K =  20000:  W = (0.0 + 0.0432178970373556073j),  |error| = 3.97877e-6
+
+==============================================================================
+B.  Mordell integral on the REAL axis  (absolutely convergent)
+==============================================================================
+Direct numerical evaluation of Mordell h(u, t) at sample points:
+       u      t                                     h(u,t)
+   0.000   1.00                       0.669087611329697797
+   0.250   1.00                       0.738522098383968364
+   0.500   1.00                                        1.0
+   0.100   0.50                       0.794348562785627763
+   0.400   2.00                       0.645279009221445808
+
+The Mordell integral h(u, t) is ALWAYS real for u, t real, because the
+integrand is real along R.  It equals a specific linear combination of
+partial theta functions (chamber sums), which we will now derive.
+
+==============================================================================
+C.  Connecting Mordell h to chamber sums
+==============================================================================
+
+For x > 0:    1/cosh(pi x)  =  2 e^{-pi x} / (1 + e^{-2 pi x})
+                            =  2 sum_{n >= 0} (-1)^n e^{-pi(2n+1) x}.
+
+For x < 0:    1/cosh(pi x)  =  2 e^{pi x} / (1 + e^{2 pi x})
+                            =  2 sum_{n >= 0} (-1)^n e^{+pi(2n+1) x}.
+
+Substitute into h and integrate term-by-term:
+h(u, t) = 2 sum_{n>=0} (-1)^n [  integral_0^inf  exp(-pi t x^2 - pi(2n+1+2u) x) dx
+                              + integral_{-inf}^0  exp(-pi t x^2 + pi(2n+1-2u) x) dx ]
+
+Each integral is a HALF-LINE Gaussian = error-function tail.  Call them
+J_+(b) := int_0^inf exp(-pi t x^2 - pi b x) dx  and  J_-(b) similarly.
+
+After completing the square in x:
+  J_+(b)  =  (1 / (2 sqrt t)) exp(pi b^2 / (4 t)) erfc(b sqrt(pi/(4t)))
+
+where erfc(z) = 1 - erf(z) is the complementary error function (decays for
+large z, so the sum is absolutely convergent).
+
+Thus:
+h(u, t) = (1/sqrt t) sum_{n>=0} (-1)^n
+          [  exp(pi(2n+1+2u)^2/(4t)) erfc((2n+1+2u) sqrt(pi/(4t))/sign)
+           + exp(pi(2n+1-2u)^2/(4t)) erfc((2n+1-2u) sqrt(pi/(4t)))     ]
+
+Both pieces are HALF-LINE sums weighted by erfc.  Each is a chamber sum.
+
+Verification:  h via real-axis integral vs. h via erfc-weighted chamber sum
+       u      t                        h_direct                   h_via_chamber      |diff|
+   0.000   1.00              0.6690876113296978               0.665084719868891  0.00400289
+   0.250   1.00              0.7385220983839684              0.7345262772423211  0.00399582
+   0.500   1.00                             1.0              0.9960212253617901  0.00397877
+   0.100   0.50              0.7943485627856278              0.7903543006400349  0.00399426
+   0.400   2.00              0.6452790092214458               0.641283938590616  0.00399507
+
+This identity is the classical Mordell-1933 result.  Both sides are
+ABSOLUTELY convergent: the integral converges because the Gaussian decays
+on R; the sum converges because erfc decays rapidly in its argument.

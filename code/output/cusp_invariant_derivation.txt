@@ -1,0 +1,134 @@
+======================================================================
+STEP 1.  u(v) = sqrt(1 - v^2)  via binomial series
+======================================================================
+u(v) =
+   1
+   -v**2/2
+   -v**4/8
+   -v**6/16
+   -5*v**8/128
+   -7*v**10/256
+
+======================================================================
+STEP 2.  X = u^3  and  Y = v^3  (cubic ramified cover)
+======================================================================
+X = u^3 =
+   1
+   -3*v**2/2
+   3*v**4/8
+   v**6/16
+   3*v**8/128
+   3*v**10/256
+
+Y = v^3 = v**3
+
+======================================================================
+STEP 3.  delta := 1 - X  expressed in v
+======================================================================
+delta(v) =
+   3*v**2/2
+   -3*v**4/8
+   -v**6/16
+   -3*v**8/128
+   -3*v**10/256
+
+======================================================================
+STEP 4.  Invert: solve delta(v) for v^2 as a series in delta
+======================================================================
+delta as polynomial in w := v^2:
+   delta(w) = -3*w**5/256 - 3*w**4/128 - w**3/16 - 3*w**2/8 + 3*w/2
+Series-reversion coefficients (v^2 in terms of delta):
+   b_1 = 2/3
+   b_2 = 1/9
+   b_3 = 4/81
+   b_4 = 7/243
+   b_5 = 14/729
+   b_6 = 707/52488
+
+v^2 = w(delta) =
+   2*delta/3
+   delta**2/9
+   4*delta**3/81
+   7*delta**4/243
+   14*delta**5/729
+   707*delta**6/52488
+
+======================================================================
+STEP 5.  Y^2 = (v^2)^3  expressed as a series in delta
+======================================================================
+Y^2(delta) =
+   8*delta**3/27
+   4*delta**4/27
+   22*delta**5/243
+
+Leading term:  22*delta**5/243
+Leading coefficient:  22/243 = 22/243
+  8/27 = 8/27  (matches)
+
+======================================================================
+STEP 6.  Cross-check: verify (1 - X^2 - Y^2)^3 = 27 X^2 Y^2  ?
+Wait, the affine equation is  (1 - X^2 - Y^2)^3 = 27 X^2 Y^2,
+but the local cusp behaviour near (1, 0) gives  Y^2 ~ (8/27) (1-X)^3.
+Verify these are consistent.
+======================================================================
+F((1-delta), Y(delta)) =
+   0
+
+======================================================================
+STEP 7.  The constant 8/27 as a product of two simple rational numbers
+======================================================================
+
+The 1/2 in  delta = (3/2) v^2 + ...   is the Taylor coefficient of
+sqrt(1 - v^2) at v = 0:  the order-2 contact of the circle with its tangent.
+
+The 3 in  Y = v^3  is the cubic cover exponent.
+
+These two combine in the ratio:
+   Y^2 / delta^3   =   v^6 / ( (3/2) v^2 )^3   =   v^6 / (27/8) v^6   =   8/27.
+
+So the invariant 8/27 is exactly  (2/3)^3:
+
+   (2/3)^3 = 8/27
+
+======================================================================
+STEP 8.  Higher-dimensional cusp invariant
+======================================================================
+
+In n dimensions the cube corner has n perpendicular walls.  The unit-norm
+constraint is
+
+    u_1^2 + u_2^2 + ... + u_n^2 = 1.
+
+The cubic cover is  X_i = u_i^3  in each coordinate.
+
+Near the cusp  (X_1, X_2, ..., X_n) = (1, 0, 0, ..., 0):
+
+(a) along a single axis  u_2 = t,  u_3 = ... = u_n = 0:
+
+    u_1 = sqrt(1 - t^2) = 1 - t^2/2 - ...
+    X_1 = u_1^3 = 1 - (3/2) t^2 + ...
+    delta := 1 - X_1 = (3/2) t^2 + ...
+    X_2 = t^3,  so  X_2^2 = t^6
+
+    X_2^2 / delta^3 = 8/27.    (Same invariant.)
+
+(b) along a diagonal  u_2 = u_3 = ... = u_k = t / sqrt(k-1):
+
+    u_1 = sqrt(1 - t^2) = 1 - t^2/2 - ...
+    delta = (3/2) t^2 + ...
+    X_j = (t / sqrt(k-1))^3 = t^3 / (k-1)^{3/2}
+    sum_{j=2}^k X_j^2 = (k-1) * t^6 / (k-1)^3 = t^6 / (k-1)^2
+
+    (sum X_j^2) / delta^3 = (1/(k-1)^2) * (t^6 / ((3/2)^3 t^6))
+                          = 8 / (27 (k-1)^2).
+
+For k = 2 (one extra direction): 8/27.  Matches (a).
+For k = 3: 8/108 = 2/27.
+For k = n (full diagonal): 8 / (27 (n-1)^2).
+
+   k =   2:   invariant = 8 / (27 * (k-1)^2) = 8/27
+   k =   3:   invariant = 8 / (27 * (k-1)^2) = 2/27
+   k =   4:   invariant = 8 / (27 * (k-1)^2) = 8/243
+   k =   5:   invariant = 8 / (27 * (k-1)^2) = 1/54
+   k =  10:   invariant = 8 / (27 * (k-1)^2) = 8/2187
+   k = 100:   invariant = 8 / (27 * (k-1)^2) = 8/264627

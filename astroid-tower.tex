@@ -1,0 +1,926 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-schematic}
+\usepackage[numbers]{natbib}
+\setlength{\parskip}{5pt plus 1.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1.4em}
+
+\newcommand{\tierP}{\emph{Tier: proved.}}
+\newcommand{\tierC}{\emph{Tier: classical, source-verified.}}
+
+\begin{document}
+
+\begin{center}
+\estitle{The Astroid Tower}\\[3pt]
+\essubtitle{Lam\'e's envelope law, harmonic index composition,\\ and the classical architecture of a four-cusped curve}\\[6pt]
+\essubtitle{John Zachary Fitch}\\[3pt]
+{\footnotesize Independent Researcher \,\textperiodcentered\, \texttt{zack@internetuniverse.org} \,\textperiodcentered\, ORCID \href{https://orcid.org/0009-0007-7953-1531}{0009-0007-7953-1531}}\\[3pt]
+\essubtitle{June 2026, revised December 2026}
+\end{center}
+
+\esrule
+
+\section{Introduction}
+
+A ladder of length $1$ leans against a wall and slides down. Every position of the ladder is a line, and all
+these lines touch one curve, their envelope. Take the floor as the $x$-axis and the wall as the $y$-axis.
+Together with its mirror images in the two axes, the envelope is the regular astroid
+\[
+  |x|^{2/3} + |y|^{2/3} = 1 ,
+\]
+a curve with four cusps, at $(\pm1,0)$ and $(0,\pm1)$.
+
+Now take ellipses instead of lines, with their axes on the coordinate axes and with two semi-axes that add up to
+$1$. They have the same envelope. For example, the ladder at $45^\circ$ touches the astroid at
+$(\tfrac{\sqrt2}4,\tfrac{\sqrt2}4)\approx(0.354,0.354)$, and so does the circle of radius $\tfrac12$. Both are
+drawn in blue in Fig.~1(a) and (b), with the other members of their families in gray.
+
+\begin{schemfigure}
+\centering
+\begin{tikzpicture}[x=38.5mm,y=38.5mm,line cap=round,line join=round,font=\small]
+  \definecolor{atBlue}{HTML}{4A6E8A}\definecolor{atWine}{HTML}{8C3A3A}
+  \definecolor{atGrey}{HTML}{8B8276}\definecolor{atInk}{HTML}{2C3E50}
+  \tikzset{axis/.style={atInk,line width=.5pt,-{Latex[length=1.6mm]}},
+    member/.style={atGrey,line width=.4pt},
+    marked/.style={atBlue,line width=1pt}, curve/.style={line width=1.2pt}}
+  % (a) the ladder, with the angle \a against the floor
+  \begin{scope}
+    \foreach \a in {6,14,...,86}{\draw[member] ({cos(\a)},0)--(0,{sin(\a)});}
+    \draw[axis] (0,0)--(1.12,0) node[below] {$x$};
+    \draw[axis] (0,0)--(0,1.12) node[left] {$y$};
+    \draw[marked] ({cos(45)},0)--(0,{sin(45)});
+    \draw[curve,atWine,domain=0:90,samples=90,smooth,variable=\s] plot ({cos(\s)^3},{sin(\s)^3});
+    \fill[atBlue] ({cos(45)^3},{sin(45)^3}) circle[radius=.8mm];
+    \node at (.55,-.2) {(a) the ladder};
+  \end{scope}
+  % (b) ellipses with the semi-axes \u and 1-\u
+  \begin{scope}[shift={(1.36,0)}]
+    \foreach \u in {.05,.15,...,.96}{\draw[member] (\u,0) arc[start angle=0,end angle=90,x radius=\u,y radius={1-\u}];}
+    \draw[axis] (0,0)--(1.12,0) node[below] {$x$};
+    \draw[axis] (0,0)--(0,1.12) node[left] {$y$};
+    \draw[marked] (.5,0) arc[start angle=0,end angle=90,x radius=.5,y radius=.5];
+    \draw[curve,atWine,domain=0:90,samples=90,smooth,variable=\s] plot ({cos(\s)^3},{sin(\s)^3});
+    \fill[atBlue] ({cos(45)^3},{sin(45)^3}) circle[radius=.8mm];
+    \node at (.55,-.2) {(b) the ellipses};
+  \end{scope}
+  % (c) the curves with the indices 2, 2/3, 2/5, 2/7
+  \begin{scope}[shift={(2.72,0)}]
+    \draw[axis] (0,0)--(1.12,0) node[below] {$x$};
+    \draw[axis] (0,0)--(0,1.12) node[left] {$y$};
+    \foreach \e/\c in {1/atGrey,3/atWine,5/atBlue,7/atInk}{
+      \draw[curve,\c,domain=0:90,samples=120,smooth,variable=\s] plot ({cos(\s)^\e},{sin(\s)^\e});}
+    \node[atGrey] at (.765,.765) {$2$};
+    \node[atWine] at (.425,.425) {$\tfrac23$};
+    \node[atBlue] at (.245,.245) {$\tfrac25$};
+    \node[atInk] at (.133,.133) {$\tfrac27$};
+    \node at (.55,-.2) {(c) the tower};
+  \end{scope}
+\end{tikzpicture}
+\end{schemfigure}
+\schemcap{FIG.\ 1}{The envelope of the ladders (a) and the envelope of the ellipses with the semi-axes $u$ and
+$1-u$ (b) are the same astroid. The ladder at $45^\circ$ and the circle of radius $\tfrac12$ touch it at the
+same point. (c) The first four curves of the tower, with the indices $2$, $\tfrac23$, $\tfrac25$ and
+$\tfrac27$.}
+\medskip
+
+Both envelopes come from a theorem that Lam\'e proved in 1818, and this paper rests on it. A \emph{Lam\'e curve}
+is a curve $|x|^p+|y|^p=1$, or its image when each of the two axes is stretched by some factor. We call $p$ its
+index. The circle has index $2$, the ladder has index $1$, and the astroid has index $\tfrac23$.
+
+Take a family of Lam\'e curves of index $m$. Each of them cuts the $x$-axis at some $\xi$ and the $y$-axis at
+some $\eta$. These are its semi-axes. Let the point $(\xi,\eta)$ move on a Lam\'e curve of index $n$. Then the
+envelope is again a Lam\'e curve, and its index $\mu$ satisfies $1/\mu=1/m+1/n$ (\Cref{thm:lame-envelope}). The
+indices compose \emph{harmonically}, like two resistors in parallel. The ladder has $m=1$, $n=2$, and the
+ellipses have $m=2$, $n=1$. Both give $1/\mu=\tfrac32$, so $\mu=\tfrac23$.
+
+We can use the theorem again and again. Start with the circle. In each round stretch the last curve in all ways
+for which the two semi-axes add up to $1$, and take the envelope as the next curve. The indices are $2$,
+$\tfrac23$, $\tfrac25$, $\tfrac27$ and so on, in general $p_k = 2/(2k+1)$. We call this sequence of curves the
+\emph{tower} (Fig.~1(c)). One formula gives the volumes of the $n$-dimensional bodies with these indices. For $k=0$ it is
+the formula $\pi^{n/2}/(n/2)!$ for the $n$-ball (\Cref{prop:volume-tower}).
+
+So the astroid is the first curve of the tower after the circle. We also meet it in four other forms. It is a
+hypocycloid, the path of a point on a circle that rolls inside a larger one. It is the image of the unit circle
+under a Laurent map, here a sum of two powers of a complex number $z$. Its natural equation, which relates
+curvature to arc length, is that of a conic. And as a projective curve it is a sextic, a curve of degree six.
+The curve of its centers of curvature is again an astroid, twice as large and turned by $45^\circ$, and
+\Cref{sec:tangent} says where these two numbers come from.
+
+The facts in this paper come from two passes through Loria's \emph{Spezielle algebraische und transzendente
+ebene Kurven} \citep{LoriaI,LoriaII}, a handbook of plane curves, and from a series of exact verifications.
+Every formal statement below carries a tier. \emph{Proved} means that it was verified in this work by exact
+computation or complete argument. \emph{Classical} means that it is stated and proved in the cited classical
+source, and that the claim was checked against the source text or, where this is said, against Loria's report of
+it. The interpretive readouts are in \Cref{rem:readouts}, and are labeled as such.
+
+\section{The Lam\'e envelope law}
+
+The curve $(x/\xi)^m+(y/\eta)^m=1$ is the Lam\'e curve of index $m$ with the semi-axes $\xi$ and $\eta$. In
+\Cref{thm:lame-envelope} they are tied together by $\xi^{\,n}+\eta^{\,n}=1$. We call this the \emph{budget},
+since one of them can grow only if the other shrinks. For $n=1$ the budget is \emph{linear}: $\xi+\eta=1$. With
+$m=2$ this gives the ellipses of the introduction.
+
+\begin{theorem}{Lam\'e envelope law}{lame-envelope}
+Let $m, n > 0$. The envelope of the one-parameter family of Lam\'e curves
+\[
+  \Bigl(\frac{x}{\xi}\Bigr)^{\!m} + \Bigl(\frac{y}{\eta}\Bigr)^{\!m} = 1,
+  \qquad \xi^{\,n} + \eta^{\,n} = 1,\quad \xi,\eta>0,
+\]
+is, in the open first quadrant, the Lam\'e curve
+\[
+  x^{\mu} + y^{\mu} = 1,
+  \qquad \frac{1}{\mu} \;=\; \frac{1}{m} + \frac{1}{n}.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $F(x,y,\xi) = (x/\xi)^m + (y/\eta)^m - 1$ with $\eta = (1-\xi^n)^{1/n}$. The envelope conditions are $F =
+0$ and $F_\xi = 0$. The first says that the point lies on the curve with the parameter $\xi$. The second says
+that $F$ does not change to first order when $\xi$ changes, so to first order the point also lies on the
+neighboring curves.
+
+\step{the split}
+Differentiating, $F_\xi = 0$ reads
+\[
+  \frac{m\,x^m}{\xi^{\,m+1}}
+  \;=\;
+  \frac{m\,y^m}{\eta^{\,m+1}}\cdot\frac{\xi^{\,n-1}}{\eta^{\,n-1}},
+\]
+which rearranges to $x^m \xi^{-m-n} = y^m \eta^{-m-n}$. Call the common value $\lambda$. Then $F = 0$ becomes
+$\lambda\,\xi^{\,n} + \lambda\,\eta^{\,n} = 1$, so $\lambda = 1$ by the budget. This means that each of the two
+terms of the equation equals its own share of the budget:
+\[
+  \Bigl(\frac{x}{\xi}\Bigr)^{\!m} = \xi^{\,n},
+  \qquad
+  \Bigl(\frac{y}{\eta}\Bigr)^{\!m} = \eta^{\,n}.
+\]
+
+\step{index composition}
+The split gives $x^m = \xi^{\,m+n}$ and $y^m = \eta^{\,m+n}$. Set $\mu = mn/(m+n)$. Then
+\[
+  x^{\mu} = \xi^{\,n}, \qquad y^{\mu} = \eta^{\,n},
+\]
+and hence $x^{\mu} + y^{\mu} = \xi^{\,n} + \eta^{\,n} = 1$. Conversely, every point of this curve arises, from
+$\xi = x^{\mu/n}$, $\eta = y^{\mu/n}$.
+\end{proof}
+
+The proof works in any number of variables. Take the budget $\sum_i \xi_i^{\,n} = 1$ with a Lagrange multiplier.
+The envelope conditions on $\sum_i (x_i/\xi_i)^m = 1$ again say that $x_i^m\xi_i^{-m-n}$ is the same for every
+$i$. So $(x_i/\xi_i)^m = \xi_i^{\,n}$ and $\sum_i x_i^{\mu} = 1$.
+
+\tierP\ (Exact symbolic verification at the five pairs $(m,n) = (2,1)$, $(\tfrac23,1)$, $(\tfrac25,1)$, $(3,1)$,
+$(2,2)$, three envelope points each: \texttt{harmonic\_\allowbreak envelope\_\allowbreak law.py}.) The theorem
+is classical. Lam\'e proved it in the 1818 memoir that introduced the curves \citep{Lame1818}. Magnus gave a
+second proof, and Gilbert rediscovered it. Loria states it in the general form with two semi-axes $a$ and $b$,
+with the elimination relations $\xi^{\,m+p} = a^p x^m$, $\eta^{\,m+p} = b^p y^m$ \citep[Bd.~I, Nr.~125]{LoriaI}.
+Here $p$ is our $n$.
+
+\begin{boxedcorollary}{The astroid as first envelope}{astroid-envelope}
+The envelope of coaxial ellipses with constant sum of semi-axes
+($m = 2$, $n = 1$) is the regular astroid:
+$\tfrac{1}{\mu} = \tfrac12 + 1 = \tfrac32$, so $\mu = \tfrac23$.
+The astroid exponent is the harmonic composition of the quadratic family
+and the linear budget.
+\end{boxedcorollary}
+
+\tierP\ (Direct elimination and a tangency check at nine points: \texttt{envelope\_\allowbreak ellipses.py}.
+Loria also states this special case, after the general theorem.)
+
+\section{The tower as envelope orbit}
+
+The ellipses gave the astroid. Now let astroids be the family, again with $\xi+\eta=1$. By
+\Cref{thm:lame-envelope} the new envelope has $1/\mu=\tfrac32+1=\tfrac52$, so its index is $\tfrac25$. Each
+round adds $1$ to the reciprocal of the index, so the reciprocals are the half-integers $\tfrac12$, $\tfrac32$,
+$\tfrac52$ and so on. The curves that we get from the circle in this way are its \emph{envelope orbit}.
+
+\begin{theorem}{Envelope orbit of the circle}{tower-orbit}
+Define $p_0 = 2$ and $p_{k+1}$ as the index of the envelope of the
+$p_k$-family over the linear budget $\xi + \eta = 1$. Then
+\[
+  \frac{1}{p_{k+1}} = \frac{1}{p_k} + 1,
+  \qquad\text{so}\qquad
+  p_k = \frac{2}{2k+1}\,:
+  \qquad 2,\ \tfrac23,\ \tfrac25,\ \tfrac27,\ \tfrac29,\ \ldots
+\]
+The half-integer Lam\'e tower is the Lam\'e envelope orbit of the circle
+under repeated linear budgets.
+\end{theorem}
+
+\begin{proof}
+\Cref{thm:lame-envelope} with $n = 1$ gives the first formula, and induction on $k$, from $1/p_0=\tfrac12$, the
+second.
+\end{proof}
+
+\tierP
+
+The curves of the tower get thinner and thinner. The circle encloses the area $\pi\approx3.14$, the astroid
+$3\pi/8\approx1.18$, and the curve of index $\tfrac25$ only $15\pi/128\approx0.37$. \Cref{prop:volume-tower}
+gives the volume in every dimension $n$. In it, $(2k+1)!!$ is the product $1\cdot3\cdot5\cdots(2k+1)$.
+
+\begin{proposition}{Volume tower}{volume-tower}
+The $n$-dimensional body $|x_1|^{p_k} + \cdots + |x_n|^{p_k} \le 1$ at
+tower index $k$ has volume
+\[
+  V_n^{(k)}
+  \;=\;
+  \Bigl(\tfrac{(2k+1)!!}{2^{k}}\Bigr)^{\!n}
+  \cdot
+  \frac{\pi^{n/2}}{\bigl((2k+1)\,n/2\bigr)!}\,,
+\]
+where $z! := \Gamma(z+1)$, reducing at $k = 0$ to the $n$-ball formula $\pi^{n/2}/(n/2)!$ and giving at
+$(k,n) = (1,2)$ the classical astroid area $3\pi/8$. The ratio
+$V_n^{(1)}/V_n^{(0)}$ is rational at every integer $n$:
+$1,\ \tfrac38,\ \tfrac{3}{35},\ \tfrac{9}{640},\ \tfrac{9}{5005},\ \ldots$
+with numerators $3^{\lfloor n/2\rfloor}$.
+\end{proposition}
+
+\begin{proof}
+Dirichlet's formula for the volume of $|x_1|^p + \cdots + |x_n|^p \le 1$ is $V =
+\bigl(2\,\Gamma(1+\tfrac1p)\bigr)^n/\Gamma(1+\tfrac np)$. Put $1/p = k + \tfrac12$. Then $2\,\Gamma(k+\tfrac32)
+= \tfrac{(2k+1)!!}{2^k}\sqrt\pi$, and this gives the stated volume. For the ratio,
+\[
+  \frac{V_n^{(1)}}{V_n^{(0)}}
+  = \Bigl(\frac32\Bigr)^{\!n}\prod_{j=1}^{n}\frac{1}{\frac n2 + j}
+  = \frac{3^n}{(n+2)(n+4)\cdots(3n)},
+\]
+so the numerator is a power of $3$. To see which one, count the factors of $3$ in the denominator. The power of
+$3$ in it is $3^{\lceil n/2\rceil}$. For even $n = 2i$ the product is $2^{n}(3i)!/i!$, and $(3i)!$ carries $i$
+more factors of $3$ than $i!$. For odd $n$ it is $(3n)!!/n!!$, and the multiples of $3$ in $(3n)!!$ are
+$3\cdot1, 3\cdot3, \dots, 3\cdot n$. After cancelling, $3^{\lfloor n/2\rfloor}$ is left in the numerator.
+\end{proof}
+
+\tierP\ (Exact symbolic verification: \texttt{grant\_gift.py}. The general volume formula for these bodies is
+Dirichlet's integral of 1839 \citep{Dirichlet1839}.)
+
+\begin{remark}\label{rem:readouts}
+The odd number $2k+1$ shows up in four places. It multiplies the Gamma argument in \Cref{prop:volume-tower}. It
+counts the factors in the denominator of $V_n^{(k)}/V_{n-2}^{(k)}$, the step from dimension $n-2$ to $n$. For the
+ball this is $V_n=\tfrac{2\pi}n V_{n-2}$, with one factor. Sanderson \citep{Sanderson2026} gets it by a
+``knight's move'' in a table of the volumes and the boundaries of balls, from the ball of dimension $n-2$ to the
+boundary of the ball of dimension $n$, and then an integration. For the astroid the ratio is
+${18\pi/\bigl(3n(3n-2)(3n-4)\bigr)}$, with three factors. It is twice the Puiseux exponent at each cusp: at the distance
+$\delta$ from the cusp the curve has the height $|Y|\sim C\,\delta^{(2k+1)/2}$. And the local cusp constant
+$C^2$ is $(2/(2k+1))^{2k+1}$, which is $\tfrac8{27}$ for the astroid.
+
+These are \emph{later readouts of the envelope-orbit integer}. They were made in this work, and they are not in
+Loria. They also have a reading in representation theory, within the Shadow Series program. That reading is
+interpretive, and we keep it outside the theorem environments.
+\end{remark}
+
+\section{The cusp invariant: three derivations}
+
+How sharp is a cusp of the astroid? Take the one at $(1,0)$ and let $\delta=1-X$ be the distance from it along
+the axis. At $\delta=0.1$ the ratio $Y^2/\delta^3$ is about $0.312$, at $\delta=0.01$ it is $0.298$, and as
+$\delta\to0$ it tends to $\tfrac8{27}=0.296\ldots$ We derive this number in three ways.
+
+\begin{proposition}{Cusp constant \esmath{8/27}}{cusp-constant}
+Near the cusp $(X,Y) = (1,0)$, with $\delta = 1 - X$, the regular astroid
+satisfies
+\[
+  Y^2 \;=\; \tfrac{8}{27}\,\delta^3 + \tfrac{4}{27}\,\delta^4 + O(\delta^5),
+  \qquad
+  \lim_{\delta\to 0^+}\frac{Y^2}{\delta^3} = \frac{8}{27},
+\]
+and the constant arises by three independent mechanisms.
+\end{proposition}
+
+\begin{proof}
+\step{cubic cover}
+On $u^2+v^2 = 1$ apply $(u,v)\mapsto(u^3,v^3)$. This takes the circle to the astroid. At $(1,0)$ the circle
+leaves its tangent quadratically: $1-u\sim\tfrac12v^2$, so $\delta=1-u^3 \sim \tfrac32 v^2$. With $Y = v^3$ we
+get $Y^2/\delta^3 \to (2/3)^3 = 8/27$. For the full series, solve $\delta=1-u^3$ for $v^2$. The result is exact,
+$v^2 = 1-(1-\delta)^{2/3}$, and the series is that of $Y^2=(v^2)^3$.
+
+\step{envelope degeneration}
+In \Cref{bcor:astroid-envelope} take an ellipse that is almost flat, with the semi-axes $\alpha = 1-\epsilon$
+and $\epsilon$. The split of \Cref{thm:lame-envelope} gives $\epsilon \sim \tfrac23\delta$ and $|Y| =
+\epsilon^{3/2}$, hence $Y^2 \sim (\tfrac23\delta)^3 = \tfrac{8}{27}\delta^3$. As $\epsilon\to0$ the ellipse
+collapses to the segment from $(-1,0)$ to $(1,0)$, whose two ends are cusps. At the other end of the family it
+collapses to a segment on the $y$-axis. So the four cusps are the images of the boundary degenerations of the
+smooth family.
+
+\step{boundary critical point}
+The Laurent map $w(z) = \tfrac14(3z + z^{-3})$ sends $|z| = 1$ onto the astroid \citep{Amstein1878}. Its
+derivative $w'(z) = \tfrac34(1 - z^{-4})$ vanishes at $z^4 = 1$, that is, at four points of the circle. They go
+to the four cusps. Expand at $z = 1$: $w''(1) = 3$, $w'''(1) = -15$, and on the circle $z=e^{i\omega}$ this
+yields $\delta = \tfrac32\omega^2 + O(\omega^4)$, $Y = \omega^3 + O(\omega^5)$. So we find $8/27$ again. Here it
+belongs to the normal form of a single holomorphic map at a critical point on the boundary circle.
+\end{proof}
+
+\tierP\ (Exact limits and series: \texttt{cusp\_\allowbreak invariant\_\allowbreak derivation.py},
+\texttt{envelope\_\allowbreak ellipses.py}, \texttt{amstein\_\allowbreak map.py}. The same limit exists in
+higher dimension: on $|X|^{2/3} + \sum_{j=1}^{r}|Y_j|^{2/3} = 1$ with all $|Y_j|$ equal, $\sum_j Y_j^2/\delta^3
+\to 8/(27 r^2)$.)
+
+\section{Two conformal towers}
+
+Two more families of curves come from circles, each by one kind of conformal map, a map of the complex plane
+that preserves angles except at a few points. We call them towers too. For the first, take the map $z\mapsto
+z^2$. It squares the distance $\rho$ from the origin and doubles the angle $\omega$. Which points does it send
+to the circle $\rho=\cos\omega$? Those with $\rho^2=\cos2\omega$. They form Bernoulli's lemniscate, a figure
+eight. We say that we \emph{pull the circle back} along the map.
+
+\begin{proposition}{Monomial tower}{monomial-tower}
+Maclaurin's construction substitutes $\rho' = \rho^{\,n}$,
+$\omega' = n\omega$ in the equation of a circle, that is, it pulls the circle
+back along $z\mapsto z^n$. The circle $\rho' = \cos\omega'$ through the origin
+gives the sinusoidal spiral $\rho^{\,n} = \cos n\omega$ ($n \neq 0$), algebraic exactly when
+$n$ is rational; a circle in general position gives All\'egret's cyclog\'enides,
+the Cassinoids with $n$ foci for positive integer $n$. The family is closed under inversion
+($n \leftrightarrow -n$), contains the line, circle, parabola, equilateral
+hyperbola, cardioid and Bernoulli lemniscate at
+$n = -1, 1, -\tfrac12, -2, \tfrac12, 2$, and solves Fagnano's
+proportional-angle problem. For $n > 0$ one loop has length
+$\tfrac{\sqrt\pi}{n}\,\Gamma\bigl(\tfrac1{2n}\bigr)\big/
+\Gamma\bigl(\tfrac12+\tfrac1{2n}\bigr)$, the lemniscate being the case $n=2$.
+\end{proposition}
+
+\tierC\ \citep[Bd.~I, Nr.~168--171]{LoriaI}; Maclaurin 1742 \citep{Maclaurin1742}. Loria also cites a
+note of Lam\'e of 1836 on the equilibrium of temperatures in cylinders \citep{Lame1836}, hence Ribaucour's name
+\emph{Lam\'esche Spiralen}. Loria's own topology paper treats the Lam\'e curves and the algebraic sinusoidal
+spirals as one subject \citep{Loria1909}.
+
+On a Cassinoid the product of the distances to the $n$ foci is constant. The proportional angle is the angle
+between the radius and the normal: on $\rho^{\,n}=\cos n\omega$ it is $n$ times the polar angle.
+
+The second family comes from rolling. A small circle of radius $1/\nu$ rolls inside a circle of radius $1$, and
+a point on its rim draws a curve with $\nu$ cusps, the $\nu$-cusped hypocycloid. The center of the small circle
+goes round one way. The point goes round this center the other way, $\nu-1$ times as fast. So if the center is
+at $(1-1/\nu)\,z$, with $z$ on the unit circle, the point is at $(1-1/\nu)\,z+(1/\nu)\,z^{1-\nu}$. For $\nu=4$ and
+$z=e^{i\theta}$ the real part is $\tfrac14(3\cos\theta+\cos3\theta)=\cos^3\theta$ and the imaginary part is
+$\sin^3\theta$. This is the astroid.
+
+\begin{proposition}{Laurent two-mode tower}{laurent-tower}
+The map $w_\nu(z) = \tfrac{1}{\nu}\bigl((\nu-1)z + z^{1-\nu}\bigr)$ sends
+$|z| = 1$ onto the $\nu$-cusped hypocycloid ($\nu \ge 3$); the case $\nu = 4$ is
+Amstein's map and the astroid. For $w = az + bz^{1-\nu}$ with $a, b > 0$ the
+boundary image has cusps if and only if the amplitudes balance the frequencies,
+$a = (\nu-1)\,b$; the exterior map gives logarithmic capacity
+$(\nu-1)/\nu$, hence capacity $\tfrac34$ for the astroid. The level set
+$\rho = 3^{-1/4}$ of Amstein's map is the four-petal rose
+$r = \tfrac{3}{2\cdot 3^{1/4}}\cos 2\theta$.
+\end{proposition}
+
+\emph{Tier: proved} for the hypocycloid with $\nu$ cusps (by the paragraph above), the capacity (by the paragraph
+below), the equal-momentum criterion, the $8/27$ normal form, and the rose level
+(\texttt{amstein\_map.py}); \emph{classical, source-verified} for Amstein's map itself \citep{Amstein1878}. Loria
+reports it with the explicit formula and the rose level \citep[Bd.~I, p.~270, fn.]{LoriaI}.
+
+The \emph{equal-momentum criterion} is the condition $a=(\nu-1)\,b$. The curve has a cusp where the point comes
+to rest, and for this the speeds $a$ and $(\nu-1)\,b$ of the two rotations have to be equal. The
+\emph{logarithmic capacity} measures the size of a plane set. For a disc it is the radius. Here $w_\nu$ maps the
+outside of the unit circle one-to-one onto the outside of the curve, and the capacity is its coefficient of $z$. It
+is one-to-one because $|z^{1-\nu}-z'^{\,1-\nu}|<(\nu-1)\,|z-z'|$ for two points $z\neq z'$ outside the circle. The level
+set $\rho=3^{-1/4}$ is the image of the circle $|z|=3^{-1/4}$, on which the two terms of Amstein's map have the
+same length.
+
+\begin{remark}
+The two towers are built in opposite directions. For the sinusoidal spirals we pull circles \emph{through the
+origin} back along \emph{monomial} maps $z \mapsto z^n$. For the hypocycloids we push circles \emph{centered} at
+the origin forward by \emph{Laurent} maps with two terms. The cardioid is a common member of the sinusoidal
+spirals and the epicycloids, for which the circle rolls on the outside. The astroid is the unique common member
+of the Lam\'e curves and the hypocycloids (\Cref{prop:uniqueness}).
+\end{remark}
+
+Drop a perpendicular from a fixed point to every tangent of a curve. The feet of the perpendiculars form the
+\emph{pedal} of the curve. For the astroid the tangents are the positions of the ladder. Let the ladder have the
+length $l$, which we call the \emph{tangent length}, so that the astroid is $|x|^{2/3}+|y|^{2/3}=l^{2/3}$. If
+the ladder makes the angle $\varphi$ with the floor, its distance from the corner is
+$l\sin\varphi\cos\varphi=\tfrac l2\sin2\varphi$. So the pedal from the corner is a rose with four petals. In
+\Cref{prop:skarabae} the fixed point moves out of the corner, along the bisector between the wall and the floor,
+which are the tangents at the cusps.
+
+\begin{proposition}{Skarab\"ae as two-harmonic pedal}{skarabae}
+The pedal of the regular astroid of tangent length $l = 2a$ with respect to a point at distance $c$ on
+the cusp-tangent bisector has rational polar equation
+\[
+  \rho \;=\; a\cos 2\omega \;-\; c\cos\omega ,
+\]
+a sextic with a quadruple point at the pole and cusps at the cyclic points.
+At $c = 0$ it degenerates to the four-petal rose (the \emph{Corolla});
+in general it is the conchoidal superposition of a rose mode
+(frequency $2$) and a circle mode (frequency $1$).
+\end{proposition}
+
+\tierC\ \citep[Bd.~I, pp.~272--273]{LoriaI}, after Catalan. The cyclic points are the two points at infinity
+that lie on every circle. In a conchoidal superposition the two radii are added along the same ray.
+
+So the rose appears in three ways from the same curve: as central pedal, as Amstein level set, and as orthoptic,
+the set of points at which two perpendicular tangents meet. If you replace the radii of the roses by their
+reciprocals, you get the \"Ahrenkurven, or ear curves (as in an ear of wheat). The trisectrices of Maclaurin,
+Longchamps and Delanges and the cross curve are special cases. Roses and ears together form the polar-reciprocal
+companion layer of the epicycloidal family: the roses are its pedals from the center, and the ears its polar
+reciprocals \citep[Bd.~I, Nr.~137; Bd.~II, Nr.~209]{LoriaI}.
+
+The spirals can also roll. Let a circle of diameter $1$ roll inside a circle of diameter $2$. A point on its rim
+then moves on a straight line, a diameter of the large circle. The small circle is the spiral with $n=1$, and
+the point is its pole, the origin of its polar coordinates. For $n=-1$ the spiral is a straight line at the
+distance $1$ from its pole. When it rolls on a catenary, the pole moves on a straight line. Each side of a
+square is such a line, with the center of the square as its pole. So a square wheel rolls smoothly on a road of
+catenary arches.
+
+\begin{lemma}[Cross-tower morphism]\label{lem:wieleitner}
+A sinusoidal spiral of index $n\neq0$, of suitable size and from a suitable starting position, rolling on a
+Ribaucour curve of index
+$2n-1$ keeps its pole on the straight directrix of the latter.
+\end{lemma}
+
+\noindent Here the Ribaucour curve of index $m$ is the one whose radius of curvature is $2/(m+1)$ times
+the length of its normal up to the directrix. For $m = 1, 0, -2, -3$ it is the circle, cycloid, parabola and
+catenary. If the factor is negative, the curve lies between the directrix and the center of curvature.
+
+Here is a short check. At each moment the rolling curve turns about the contact point, so the pole moves at
+right angles to the radius vector $r$ that joins it to this point. If the pole stays on the directrix, then $r$
+is perpendicular to the directrix, so $r$ equals the distance $y$ of the contact point from it. The normal of
+the spiral $r^n = \cos n\theta$ makes the angle $n\theta$ with the radius vector, so the spiral makes an angle
+with its radius vector whose sine is $\cos n\theta=r^n$. The curve on which it rolls has the same tangent at the
+contact point. So for this curve $dx/ds = y^{\,n}$, where $x$ runs along the directrix and $s$ is the arc
+length. Its normal has the length $y^{1-n}$, and its radius of curvature is $y^{1-n}/n$. This is $1/n$ times the
+normal, and $2/(m+1) = 1/n$ at $m = 2n-1$.
+
+\tierC\ \citep{Wieleitner1906}, reported by Loria. So the index map $n \mapsto 2n-1$ couples the sinusoidal and
+Ribaucour towers. In the examples, $1\mapsto1$ is the circle, $-1\mapsto-3$ the catenary.
+
+\begin{remark}
+The spirals are also orbits of central forces. For $r^n = \cos n\omega$ the inverse radius $u = 1/r$ satisfies
+$u'' + u = (n+1)\,u^{2n+1}$. So by Binet's equation a force toward the pole that produces the orbit is
+proportional to $(n+1)\,r^{-(2n+3)}$. It is attractive for $n > -1$ and zero for the line $n = -1$. For
+$n=-\tfrac12$ the orbit is a parabola with its focus at the pole, and the force is Newton's, proportional to
+$r^{-2}$. You also find the law written with $r^{2n-3}$. This is the same law for the reciprocal convention
+$r^n\cos n\omega = 1$, that is, for index $-n$.
+\end{remark}
+
+\section{Intrinsic geometry}
+
+Drive along a curve and write down two numbers: the distance $s$ that you have covered and the radius of
+curvature $\rho$. The equation between them is the \emph{natural equation} of the curve. It fixes the shape and
+not the position in the plane. If $\rho$ is constant, you are on a circle. If $\rho=s$, you are on a logarithmic
+spiral. If $\rho^2+s^2$ is constant, you are on a cycloid, the path of a point on the rim of a rolling wheel.
+For the astroid $x=l\cos^3\varphi$, $y=l\sin^3\varphi$ it is $\rho^2+4s^2$ that is constant.
+
+\begin{lemma}[Intrinsic ellipse]\label{lem:intrinsic-ellipse}
+With curvature radius $\rho$ and arc length $s$ measured from
+$\varphi = \pi/4$, the regular astroid of tangent length $l$ satisfies
+\[
+  \rho^2 + 4 s^2 = \Bigl(\tfrac{3l}{2}\Bigr)^{\!2}:
+\]
+the intrinsic locus is an ellipse with semi-axes $\tfrac{3l}{2}$ and
+$\tfrac{3l}{4}$. In the $(\rho,s)$ natural chart the semicubical plane
+cusp is not a singularity of the intrinsic conic; it is recoded as
+$\rho = 0$ at finite arc coordinate.
+\end{lemma}
+
+On the arc between two cusps, $\rho=\tfrac{3l}2\sin2\varphi$ and $s=-\tfrac{3l}4\cos2\varphi$, and the sum of
+the squares gives the lemma. At a cusp $\varphi$ is $0$ or $\pi/2$, so $\rho=0$ and $s=\mp\tfrac{3l}4$. On the
+ellipse this is an ordinary point.
+
+\tierP\ (exact: \texttt{amstein\_map.py}); the natural equation is in Loria \citep[Bd.~I, p.~269]{LoriaI}.
+
+\Cref{thm:cesaro} treats all equations $\rho^2=as^2+bs+c$. The astroid has $a=-4$. Apart from degenerate cases,
+the sign of $a$ decides whether the intrinsic curve, drawn in the $(\rho,s)$-plane, is an ellipse, a parabola or
+a hyperbola. The involute of a circle is the path of the end of a thread unwound from a spool.
+
+\begin{theorem}{Ces\`aro trichotomy}{cesaro}
+For the natural equation $\rho^2 = a s^2 + b s + c$: if $a < 0$ and $b^2 > 4ac$ the intrinsic
+curve is an ellipse, and the curve is an epicycloid for $-1 < a < 0$, a cycloid
+for $a = -1$ and a hypocycloid for $a < -1$; if $a = 0$ and $b \neq 0$ it is the
+involute of a circle (intrinsic parabola); if $a > 0$ and $b^2 \neq 4ac$ it is a
+parazykloide or hyperzykloide (intrinsic hyperbola), and if $b^2 = 4ac$ a
+logarithmic spiral. The para- and hyperzykloiden are generated by rolling a circle of
+complex radius, with the reality constraint that the modulus of the rolling
+radius equal the modulus of the center distance.
+\end{theorem}
+
+\tierC\ \citep{Cesaro1888}. The theory of the pseudo-cycloids (the para- and hyperzykloiden), with the
+parametrizations by $\cos\vartheta\,\mathrm{Cosh}(\mu\vartheta)$ and
+$\sin\vartheta\,\mathrm{Sinh}(\mu\vartheta)$ and the reality condition for complex rolling, is in Loria
+\citep[Bd.~II, Kap.~11]{LoriaII} after Ces\`aro and W\"olffing \citep{Woelffing1899}. To roll a circle of
+complex radius means to put complex numbers into the formula for the path of a point on a rolling circle, and to
+keep the cases in which the path is real. For $a < 0$ every real curve with this natural equation has $b^2 >
+4ac$, since $b^2 - 4ac = (2as+b)^2 - 4a\rho^2$ is positive wherever $\rho \neq 0$. The type of the intrinsic
+conic, ellipse, parabola or hyperbola, selects the family of the curve. Epicycloids are similar to their first
+evolute, the curve of their centers of curvature. Para- and hyperzykloiden are similar to their second evolute,
+and this is how Euler first met them.
+
+Now go from each point of the astroid the distance $a$ along the normal. The new points form the \emph{offset}
+by $a$. The offsets by $a$ and $-a$ together are the \emph{parallel curve}. At a cusp you reverse, but the
+normal goes on turning the same way. So each offset changes there between the outside and the inside of the
+astroid. For $l=2$ and $a=\tfrac12$ the offset is again the envelope of a sliding ladder, of length $\sqrt3$,
+but the wall leans and makes an angle of $60^\circ$ with the floor. This is an \emph{oblique} astroid. In
+general the cosine of the angle is $2|a|/l$, so at $|a|=l/2$ the wall lies on the floor, and this picture ends.
+
+\begin{proposition}{Parastroids and offset}{parastroid}
+Offsetting at distance $a$ acts, in terms of the tangent angle $\varphi$, by
+$\rho \mapsto \rho + a$ and $s \mapsto s + a\varphi$, so for $a \neq 0$ the
+intrinsic ellipse of \Cref{lem:intrinsic-ellipse} does not go to a conic. The
+parallel curve of a regular astroid of tangent length $l$ is an oblique astroid
+for $0 < |a| < l/2$ and otherwise a \emph{Parastroide}. It has order $12$ and
+consists of two congruent curves of order $6$, the offsets by $a$ and $-a$,
+each belonging partly to the outer and partly to the inner branch. This restricts the scope of a theorem of
+Salmon.
+\end{proposition}
+
+\tierC\ \citep{Loria1900}, \citep[Bd.~II, Nr.~262--263]{LoriaII}. So the offset operation changes the class of
+the curve.
+
+\begin{remark}
+A second intrinsic chart uses arc $s$ against contingency angle $\varepsilon$, the angle through which the
+tangent has turned. In it Krause's two \emph{parabolae originariae} are the clothoid ($s^2 = 2a\varepsilon$) and
+the circle involute ($a\varepsilon^2 = 2s$), and the antiloga $s\varepsilon = a$ is the hyperbola \citep[Bd.~II,
+Kap.~VII\,1]{LoriaII}. So both intrinsic charts assign conics to the distinguished families. The clothoid is the
+curve that leads a road from a straight line into a bend: its curvature $d\varepsilon/ds=s/a$ grows in
+proportion to $s$.
+\end{remark}
+
+\begin{remark}
+The support function separates the astroid from the curves of constant width. It gives the signed distance
+$h(\varphi)$ from the origin to the tangent whose normal has the direction $\varphi$. For a convex curve
+$h(\varphi)+h(\varphi+\pi)$ is the width in this direction. Write a $2\pi$-periodic support function as $h = h_+
++ h_-$, with $h_\pm(\varphi) = \tfrac12\bigl(h(\varphi)\pm h(\varphi+\pi)\bigr)$. The part $h_+$ holds the even
+harmonics and $h_-$ the odd ones. The curve is centrally symmetric about the origin exactly when $h_- = 0$, and
+has constant width $w$ exactly when $2h_+ = w$. A curve with both properties is a circle. The regular astroid
+has $h = \tfrac{l}{2}\sin 2\varphi$, with no odd part and no constant term, so it is a pure even harmonic. An
+orbiform curve, a curve of constant width, is a constant plus odd harmonics.
+\end{remark}
+
+\section{Uniqueness and arithmetic}
+
+The curves $|x|^p+|y|^p=1$ with $p\neq2$ have the symmetries of a square, and a hypocycloid with $\nu$ cusps has
+those of a regular $\nu$-gon. So a common member has four cusps, and the hypocycloid with four cusps is the
+astroid.
+
+\begin{proposition}{Lam\'e \esmath{\cap} hypocycloid}{uniqueness}
+Among centered equal-axis Lam\'e curves $|x|^p + |y|^p = 1$ and regular
+hypocycloids, up to Euclidean similarity, the regular astroid is the unique
+common member. The full symmetry group of such a Lam\'e curve with
+$p \neq 2$ is the dihedral group $D_4$; that of a $\nu$-cusped hypocycloid
+is $D_\nu$. Membership in both forces $D_4 = D_\nu$, hence $\nu = 4$.
+\end{proposition}
+
+\tierP\ (Group argument, within the stated scope of Euclidean similarity.) For $\nu = 2$ the hypocycloid
+degenerates to a segment. This case is excluded, since no Lam\'e curve has empty interior. So is the circle
+$p=2$, which has continuous symmetry. Affine and projective variants fall outside the scope, and we do not claim
+them.
+
+When the index is a fraction, we can clear the roots and get a polynomial equation. Its degree is the
+\emph{order} of the curve. The index $\tfrac23$ gives the astroid, with order $2\cdot3=6$ and four symmetry
+axes. The index $\tfrac12$ gives $\sqrt x+\sqrt y=1$, an arc of a parabola, with order $1\cdot2=2$ and one
+symmetry axis.
+
+\begin{proposition}{Lam\'e arithmetic}{lame-arithmetic}
+For index $m = p/q$ in lowest terms: the Lam\'e curve has order $pq$ if
+$m > 0$ and order $2pq$ if $m < 0$, the doubling realized by an explicit
+quadratic correspondence. Apart from the line, the circle and the hyperbola
+($m = 1, 2, -1$), it has four symmetry axes when $p$ is even and
+one otherwise. The number of distinct Lam\'e species of given order $n$
+with $k$ distinct prime factors is
+\[
+  S(n) =
+  \begin{cases}
+    2^{\,k} & n \text{ odd},\\[2pt]
+    3\cdot 2^{\,k-1} & n \text{ simply even},\\[2pt]
+    2^{\,k+1} & n \text{ multiply even}.
+  \end{cases}
+\]
+\end{proposition}
+
+\tierC\ \citep[Bd.~I, Nr.~124]{LoriaI}. The quadratic correspondence is $(x,y)\mapsto(1/x,1/y)$, which exchanges
+the curves of index $m$ and $-m$. In the count, \emph{simply even} means divisible by $2$ and not by $4$, and
+\emph{multiply even} means divisible by $4$. For example, $S(2)=3$: the species of order $2$ are the circle, the
+parabola and the hyperbola, with $m=2,\tfrac12,-1$. The species count is a multiplicative arithmetic grading of
+the family: for coprime orders the counts multiply, so $S(6)=S(2)\,S(3)=3\cdot2$. One of these six species is
+the astroid. It sits at $m = \tfrac23$, $pq = 6$, matching the sextic $(1 - X^2 - Y^2)^3 = 27 X^2 Y^2$.
+
+\begin{remark}
+What happens if we change the plus sign to a minus sign? For $m=2$ the circle becomes the hyperbola $x^2-y^2=1$,
+a different curve. For $m=1$ the line $x-y=1$ is again a line. In general let $x^m - y^m = l^m$ with $m = p/q$
+in lowest terms. When $p$ is odd, it is the plus family again: if $q$ is odd too, replace $y$ by $-y$; if $q$ is
+even, $y^m$ takes both signs on the algebraic curve, and the two equations define the same curve. When $p$ is
+even, so $m = \tfrac{2h}{2k+1}$, it is a different curve. Here $x^m, y^m \ge 0$ on the real locus. Exchanging
+the axes preserves the plus curve, but it turns $x^m = l^m + y^m$ into the incompatible $y^m = l^m + x^m$. These
+are Loria's exceptional classes, with hyperbola-like and evolute-like forms \citep[Bd.~I, Kap.~V, fn.]{LoriaI}.
+
+The triangular-symmetric curves $(x_1/a)^m + (x_2/b)^m + (x_3/c)^m = 0$ are the projective trinomial completions
+of the Lam\'e family on a fundamental triangle. Over $\mathbb{C}$ and at integer $m \ge 1$ they are Fermat
+curves. The evolvents, or involutes, of the triangular-symmetric curves include orbiform curves of constant
+width \citep[Bd.~I, Nr.~126--127]{LoriaI}.
+\end{remark}
+
+\section{The separation boundary}
+
+This section compares the astroid with an integral that is built in a similar way, and asks whether the same
+numbers occur in both. The wall $x=0$ divides the line into two chambers, and $J_+(b,t)$ below is the integral
+of a Gaussian over the chamber $x>0$. The Mordell integral, known from the theory of theta functions, is a sum
+of such integrals. Put two power series next to each other, that of the astroid at its cusp and that of $J_+$ at
+$t=1$:
+\[
+  Y^2=\tfrac8{27}\,\delta^3+\tfrac4{27}\,\delta^4+\cdots,\qquad
+  J_+(b,1)=\tfrac12-\tfrac12\,b+\tfrac\pi8\,b^2-\tfrac\pi{12}\,b^3+\cdots.
+\]
+The first has rational coefficients only. In the second every coefficient from $b^2$ on contains a power of
+$\pi$. \Cref{prop:separation} says that this holds whenever $t$ is algebraic, that is, a root of a nonzero
+polynomial with integer coefficients.
+
+\begin{proposition}{Separation principle for the chamber analogy}{separation}
+For $t > 0$ let
+\[
+  J_+(b,t) = \int_0^\infty e^{-\pi t x^2 - \pi b x}\,dx
+\]
+be the half-line Gaussian from which the Mordell integral is summed:
+\[
+  \int_{-\infty}^{\infty}\frac{e^{-\pi t x^2 - 2\pi u x}}{\cosh \pi x}\,dx
+  = 2\sum_{n\ge0}(-1)^n\bigl(J_+(2n+1+2u,\,t) + J_+(2n+1-2u,\,t)\bigr).
+\]
+Its expansion in $b$ is
+\[
+  J_+(b,t) = \frac{1}{2\sqrt t}\sum_{n\ge0}
+  \frac{(-1)^n}{\Gamma(\frac n2+1)}
+  \Bigl(\frac{\sqrt\pi}{2\sqrt t}\Bigr)^{\!n} b^n .
+\]
+If $t$ is algebraic, the coefficient of $b^n$ is a nonzero algebraic multiple of
+$\pi^{\lfloor n/2\rfloor}$: algebraic for $n = 0, 1$ and transcendental for every
+$n \ge 2$. The astroid cusp expansion lies in $\mathbb{Q}[\![\delta]\!]$. Hence no
+coefficient of the astroid expansion equals a coefficient of the chamber expansion
+past the linear term.
+\end{proposition}
+
+\begin{proof}
+For $x > 0$, $\tfrac{1}{\cosh\pi x} = 2\sum_{n<N}(-1)^n e^{-(2n+1)\pi x} + R_N$ with $|R_N| \le 2e^{-(2N+1)\pi
+x}$, and the Gaussian allows the limit under the integral. The half-line $x < 0$ gives the terms with $-u$. Now
+complete the square: $J_+ = \tfrac{1}{2\sqrt t}\,e^{z^2}\operatorname{erfc}(z)$ at $z = b\sqrt\pi/(2\sqrt t)$,
+and $e^{z^2}\operatorname{erfc}(z) = \sum_n (-z)^n/\Gamma(\tfrac n2+1)$. For $n = 2j$ the Gamma factor is $j!$
+and leaves $\pi^{j}$. For $n = 2j+1$ it is a rational multiple of $\sqrt\pi$, which again leaves $\pi^{j}$. A
+nonzero algebraic multiple of $\pi^j$, $j \ge 1$, is transcendental because $\pi$ is. The astroid expansion is
+$\bigl(1-(1-\delta)^{2/3}\bigr)^3$, with rational coefficients.
+\end{proof}
+
+\tierP\ (Series checked in \texttt{zack\_\allowbreak bridge\_\allowbreak check.py}, the chamber sum in
+\texttt{chamber\_\allowbreak kernel\_\allowbreak checks.py}.)
+
+The integers $m\ge0$ form the half-lattice, and the sum over it has a second feature with no counterpart on the
+astroid. Sum a Gaussian over all integers, and you get a theta function, which transforms exactly under $t
+\mapsto 1/t$. Sum it over the half-lattice only, and this fails. To see by how much, write the indicator of $m
+\ge 0$ as $\tfrac12 + \tfrac12\operatorname{sgn} m$, plus $\tfrac12$ at $m = 0$. Then $\sum_{m\ge0} e^{-\pi t
+m^2 + 2\pi i u m} = \tfrac12 + \tfrac12\Theta(u,t) + W(u,t)$, where $\Theta$ is the full theta sum and $W =
+\tfrac12\sum_m \operatorname{sgn}(m)\,e^{-\pi t m^2 + 2\pi i u m}$. The summand of $W$ has bounded variation and
+takes its mean value at the jump $m = 0$, the wall. So Poisson summation holds with symmetric partial sums, and
+\[
+  W(u,t) = \sum_k i\!\int_0^\infty\! e^{-\pi t x^2}\sin\bigl(2\pi(u-k)x\bigr)\,dx
+  = \frac{1}{2\sqrt t}\sum_{k} e^{-\pi(u-k)^2/t}
+  \operatorname{erf}\bigl(i(u-k)\sqrt{\pi/t}\bigr).
+\]
+The theta part transforms exactly, so the whole defect comes from $\tfrac12 + W$ (\texttt{hermite\_\allowbreak
+mordell\_\allowbreak hand\_\allowbreak check.py}, \texttt{modular\_\allowbreak defect\_\allowbreak check.py}).
+
+What the two constructions share is small. Each has special places. For the astroid they are the cusps, where the
+map $(u,v)\mapsto(u^3,v^3)$ from the circle has derivative zero along the circle. For the chamber sum it is the
+wall $x=0$, where the integral is cut off. The numbers that occur there are different.
+
+Differential equations draw a similar boundary. The curve $y=e^x$ is not algebraic, but it satisfies the simple
+equation $y'=y$. Loria calls such a curve \emph{panalgebraic}: $x$, $y$ and the slope $y'$ satisfy a polynomial
+equation.
+
+\begin{proposition}{Panalgebraic boundary}{panalgebraic}
+Loria's panalgebraic class consists of the integral curves of irreducible
+algebraic first-order differential equations $F(x,y,y') = 0$ with
+polynomial coefficients. Almost all named transcendental curves of
+Volume~II belong to it, with a short exception list: the clothoid, the
+Euler curve, the Mercator--Sumner lines that are not straight, the
+equal-resistance catenary, the hypertrigonometric \emph{Lemniskatrix}, and the
+addition/subtraction-logarithmic curves.
+\end{proposition}
+
+\tierC\ \citep[Bd.~II, Nr.~174]{LoriaII}. The Mercator--Sumner lines are the images of the circles of the sphere
+on Mercator's map. The straight ones, $y = \mathrm{const}$ for a parallel and $x = \mathrm{const}$ for a
+meridian, are algebraic and so panalgebraic.
+
+The Euler curve is the curve whose radius of curvature $R$ is proportional to the square of the distance $\rho$
+from a fixed point \citep[Bd.~II, Nr.~223]{LoriaII}. Let $R=\rho^2/a$, and let $p$ be the distance of the tangent
+from the fixed point. Since $R=\rho\,d\rho/dp$ on every curve, this equation says that $dp=a\,d\rho/\rho$, so
+$p=a\log(\rho/c)$ with a constant $c$. (On the circle $\rho=a$ both $p$ and $\rho$ are constant, and we leave it
+out.) Loria proves neither in Nr.~174 nor in Nr.~223 that this curve belongs on the list.
+\Cref{prop:euler-curve} at the end of this section gives a proof.
+
+Two curves have similar names here. Bernoulli's lemniscate is an algebraic curve and hence panalgebraic
+trivially. The \emph{Lemniskatrix} of \citep[Bd.~II, Nr.~177]{LoriaII} is Oekinghaus's curve $\sinh y = \cos x$,
+and it is on the exception list. (The graph of the lemniscatic sine is again a different curve, and it is
+panalgebraic: $y'^2 = 1 - y^4$.)
+
+This gives a classical analogue, for differential equations, of the separation boundary of
+\Cref{prop:separation}. The curves of the tower satisfy algebraic first-order differential equations, and the
+curves on the exception list, among them the clothoid, the Euler curve and the Lemniskatrix, do not. The two
+statements are different, since \Cref{prop:separation} separates rational coefficients from those with $\pi$.
+
+The clothoid is itself tied to $J_+$. At $t=iy$ the Gaussian $e^{-\pi tx^2}$ becomes $e^{-i\pi yx^2}$, which
+oscillates, and its integrals are Fresnel integrals. These are the coordinates of the clothoid, a spiral that
+winds ever closer around its asymptotic point.
+
+\begin{lemma}[Clothoid kernel]\label{lem:clothoid-kernel}
+Let $P(v) = \int_0^v e^{i\pi\sigma^2/2}\,d\sigma$ be the clothoid and
+$P_\infty = \tfrac12(1+i)$ its asymptotic point. For $b, y > 0$ and
+$v = b/\sqrt{2y}$, the continuation of $J_+$ to the imaginary axis is
+\[
+  J_+(b, iy) = \frac{-i}{\sqrt{2y}}\;e^{-i\pi v^2/2}\,\bigl(P_\infty - P(v)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+For $t = iy$ the integral still converges absolutely, because $b > 0$. Its exponent is $-i\pi(yx^2 - ibx) =
+-\tfrac{i\pi}{2}\bigl(\sqrt{2y}\,x - iv\bigr)^2 - \tfrac{i\pi}{2}v^2$. Put $\sigma = i\sqrt{2y}\,x + v$, so that
+the first term is $\tfrac{i\pi}{2}\sigma^2$ and $dx = -i\,d\sigma/\sqrt{2y}$. The path is now the ray $v +
+i[0,\infty)$. On it the integrand decays like $e^{-\pi v\,\mathrm{Im}\,\sigma}$, so we can rotate the path
+through the first quadrant to $[v,\infty)$. There the integral is $P_\infty - P(v)$.
+\end{proof}
+
+\tierP\ To see what the lemma says, draw the vector from the point $P(v)$ of the clothoid to the asymptotic
+point. The unit tangent at $P(v)$ is $e^{i\pi v^2/2}$. The factor $e^{-i\pi v^2/2}$ turns it onto the real axis,
+so it reads the vector in the moving frame of the curve. Up to the factor $1/\sqrt{2y}$ and a quarter turn, the
+result is $J_+(b,iy)$. For $|u| < \tfrac12$ the chamber sum of \Cref{prop:separation} remains valid at $t = iy$,
+since the two remainders $R_N$ contribute at most $4/\bigl(\pi(2N+1-2|u|)\bigr)$. There the Mordell integral is
+an alternating sum of these vectors. The relation between $\operatorname{erfc}$ and the Fresnel integrals behind
+this is standard.
+
+\begin{remark}
+The clothoid has natural equation $Rs = a^2$, with $R$ the radius of curvature, coordinates the Fresnel
+integrals and asymptotic point value $\tfrac12$ \citep[Bd.~II, Kap.~8]{LoriaII}. The integrals predate Cornu's
+optics: they are in Euler's 1781 work. By \Cref{lem:clothoid-kernel} the clothoid is the plane-curve form of the
+Mordell kernel on the imaginary axis.
+\end{remark}
+
+We come back to the Euler curve. In its equation $p=a\log(\rho/c)$ we measure $\rho$ and $p$ from the origin, and
+$p$ has a sign: it is $\rho\sin\mu$, where $\mu$ is the angle from the radius to the tangent.
+
+\begin{proposition}{The Euler curve is not panalgebraic}{euler-curve}
+Let $a\neq0$ and $c>0$, and take an arc of the curve $p=a\log(\rho/c)$ on which $\rho$ is not constant. No
+polynomial $F\neq0$ in three variables satisfies $F(x,y,y')=0$ along this arc. (Where the tangent is vertical, $y'$
+has no value, and we do not ask for the equation there.)
+\end{proposition}
+
+\begin{proof}
+Let $s$ be the arc length. Since $\rho$ is not constant, $d\rho/ds=\cos\mu$ is not zero on some part of the arc.
+There we can use $t=\log(\rho/c)$ as the parameter, and $x$, $y$ and $\mu$ are analytic in $t$. For $\mu$ this holds
+because $\sin\mu=p/\rho=a\,t\,e^{-t}/c$ is analytic and $\cos\mu\neq0$. The polar angle of the point has the derivative
+$\tan\mu$, as we see in the first step, so it is analytic too, and with $\rho=c\,e^t$ it gives $x$ and $y$.
+We leave out the point $t=0$. We show that $x$, $y$ and $y'$, as functions of $t$, satisfy no polynomial relation with
+complex coefficients. The prime at the other functions is $d/dt$.
+
+\step{two equations}
+Let $\omega$ be the polar angle of the point, and put $E=e^{i\omega}$, $z=e^{i\mu}$ and
+$f=i\tan\mu=(z^2-1)/(z^2+1)$. Since $\sin\mu=p/\rho$, we have $c\sin\mu=a\,t\,e^{-t}$. The derivative of this equation
+gives $\mu'=(\frac1t-1)\tan\mu$, and $\tan\mu=\rho\,d\omega/d\rho$ gives $\omega'=\tan\mu$. So
+\[
+  E'=fE,\qquad z'=\Bigl(\frac1t-1\Bigr)zf .
+\]
+The function $\sin\mu=(z-z^{-1})/2i$ is rational in $z$, so $e^{-t}=c\sin\mu/(at)$ lies in the field
+$K=\mathbb{C}(t,z)$. Since $t$ and $e^{-t}$ are algebraically independent, $t$ and $z$ are. So we can calculate in $K$
+as with rational functions of two variables.
+
+\step{\esmath{E} is transcendental over \esmath{K}}
+Suppose that it is not, and let $E^n+c_{n-1}E^{n-1}+\dots+c_0=0$ be the equation of least degree $n\geq1$ with
+coefficients in $K$. Then $c_0\neq0$. We differentiate this equation and subtract $nf$ times the equation. This leaves
+an equation of lower degree, so all its coefficients are zero, and $c_0'=nfc_0$. We show that $g'=nfg$ has no solution
+$g\neq0$ in $K$. Expand $g$ at $t=\infty$:
+\[
+  g=h\,t^m\Bigl(1+\frac kt+\cdots\Bigr),\qquad h,k\in\mathbb{C}(z),\quad h\neq0,\quad m\in\mathbb{Z}.
+\]
+We compare the coefficients of $1$ and $\frac1t$ in $g'/g=nf$. With the derivatives $h_z$ and $k_z$ with respect to $z$
+they give
+\[
+  -zf\,\frac{h_z}h=nf,\qquad m+zf\Bigl(\frac{h_z}h-k_z\Bigr)=0 .
+\]
+So $h_z/h=-n/z$ and
+\[
+  k_z=\frac m{zf}-\frac nz=-\frac{m+n}z+\frac m{z-1}+\frac m{z+1}.
+\]
+The derivative of a rational function has no poles of order one. So $m=0$, and then $n=0$. But $n\geq1$.
+
+\step{back to \esmath{x}, \esmath{y}, \esmath{y'}}
+Since $E$ and $z$ are algebraically independent, $(Ez)^2=e^{2i(\omega+\mu)}$ is not constant. So the tangent is
+vertical only at isolated points, and we take a part of the arc without such points. Let $L$ be the field
+$\mathbb{C}(x,y,y')$, where $y'=dy/dx=\tan(\omega+\mu)$. It contains
+\[
+  x^2+y^2=\rho^2,\qquad x+iy=\rho E,\qquad \frac{1+iy'}{1-iy'}=e^{2i(\omega+\mu)}=(Ez)^2 .
+\]
+So $\rho$ is algebraic over $L$, then $E$, then $z$, and then $t=\rho\sin\mu/a$. The three functions $t$, $z$ and $E$
+are algebraically independent, and they are algebraic over $L$. So $x$, $y$ and $y'$ are algebraically independent.
+\end{proof}
+
+\tierP\ (The identities, symbolically and along a computed arc: \texttt{euler\_\allowbreak curve.py}.)
+
+\section{History}
+
+The astroid has had at least six names: cubocyclo\"ide, Paracykel, Tetrakuspide, Sternkurve, four-cusp curve and
+astroid, the last only from 1838. So its literature is scattered, and this explains why modern keyword searches
+seem to find so little. The table lists selected priorities as Loria reports them. Where a library record of the
+source differs from Loria, the table and the bibliography follow the record. We have not seen the notes of
+B\"oklen and Montucci, and know what is in them only from Loria.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+1670 & Barrow & tangent method applied to $x^3+y^3=c^3$ \citep[Bd.~I, Kap.~V fn.]{LoriaI}\\ 1742 & Maclaurin &
+power-map construction of sinusoidal spirals \citep{Maclaurin1742}\\ 1781 & Euler & the Fresnel integrals,
+before Fresnel \citep[Bd.~II, Kap.~8 fn.]{LoriaII}\\ 1818 & Lam\'e & the curves; the envelope law
+(\Cref{thm:lame-envelope}) \citep{Lame1818}\\ 1836 & Lam\'e & the sinusoidal spirals \citep{Lame1836}\\
+$\sim$1843 & Sturm & astroid identified as a hypocycloid \citep[Bd.~II, Kap.~10 fn.]{LoriaII}\\ 1844 & Ridolfi &
+first Cartesian equations of algebraic roses \citep{Ridolfi1844}\\ 1854 & Bellavitis & the Tetrakuspide (oblique
+astroid) \citep{Bellavitis1850}\\ 1856 & B\"oklen & rolling-curvature theorem, astroid case first
+\citep{Boeklen1856}\\ 1863 & Jentzsch & a monograph on the astroid \citep{Jentsch1860}\\ 1865 &
+Montucci & the astroid applied to quintic equations \citep{Montucci1865}\\ 1868 & Matthiessen & the Paracykel and
+duplication of the cube \citep{Matthiesen1868}\\ 1874 & Cornu & the spiral, for diffraction \citep{Cornu1874}\\
+1878 & Amstein & the Laurent map $w = \tfrac14(3z+z^{-3})$ \citep{Amstein1878}\\ 1888 & Ces\`aro & the
+intrinsic-conic trichotomy \citep{Cesaro1888}\\ 1899 & W\"olffing & pseudotrochoid theory and bibliography
+\citep{Woelffing1899}\\ 1900 & Loria & the Parastroiden; restriction of Salmon \citep{Loria1900}\\ 1907 &
+Wieleitner & the cross-tower rolling morphism \citep{Wieleitner1906}\\ 1909 & Loria & topology of Lam\'e curves
+and sinusoidal spirals together \citep{Loria1909}\\
+\end{tabular}
+\end{center}
+
+By the date in Loria, Montucci's quintic construction appeared in the Comptes rendus of 1865, seven years after
+Hermite's modular solution of the quintic in the same journal. One route became Klein's icosahedron, and the
+other was forgotten.
+
+\section{The tangent equation and the evolute}\label{sec:tangent}
+
+The normals of a curve have an envelope too, the evolute. It is the curve of the centers of curvature. The
+evolute of the astroid is an astroid, twice as large and turned by $\pi/4$. We can read off both numbers if we
+describe a curve by its tangents.
+
+Let $\tau$ be the angle of a tangent with the $x$-axis. Then the tangent has an equation
+\[
+  y\cos\tau-x\sin\tau=f(\tau),
+\]
+where $|f(\tau)|$ is its distance from the origin. The function $f$ determines the curve, as the envelope of these
+lines. Loria calls this the \emph{magic equation} of the line, credits it to Hiern (1864), and uses it for
+evolutes \citep[Bd.~II, Nr.~252]{LoriaII}. For example, the ladder that makes the angle $\varphi$ with the floor has
+the equation $x\sin\varphi+y\cos\varphi=\sin\varphi\cos\varphi$. Follow it from the wall down to the floor, so that
+$\tau=-\varphi$. Then the equation is $y\cos\tau-x\sin\tau=-\tfrac12\sin2\tau$. So the astroid has
+$f(\tau)=-\tfrac12\sin2\tau$.
+
+Now differentiate the equation with respect to $\tau$:
+\[
+  -y\sin\tau-x\cos\tau=f'(\tau).
+\]
+This is a line perpendicular to the tangent. It goes through the point of contact, because this point satisfies
+both envelope conditions. So it is the normal. It has the angle $\sigma=\tau+\tfrac\pi2$, and with $\sigma$ in place
+of $\tau$ its equation is $y\cos\sigma-x\sin\sigma=f'(\sigma-\tfrac\pi2)$. So the evolute has the function
+$f'(\sigma-\tfrac\pi2)$. For the astroid $f'(\tau)=-\cos2\tau$, and this gives
+\[
+  f'\bigl(\sigma-\tfrac\pi2\bigr)=\cos2\sigma=2\,f\bigl(\sigma-\tfrac\pi4\bigr).
+\]
+If we turn a curve by $\beta$, its function $f(\tau)$ becomes $f(\tau-\beta)$, and if we enlarge it by a factor, $f$
+is multiplied by this factor. So the evolute is the astroid enlarged by $2$ and turned by $\tfrac\pi4$.
+
+Both numbers come from the derivative of $\sin2\tau$. For the hypocycloid with three cusps
+$f(\tau)=-\tfrac13\sin3\tau$, and $f'(\sigma-\tfrac\pi2)=\sin3\sigma=3f(\sigma-\tfrac\pi3)$. So its evolute is three
+times as large and turned by $\tfrac\pi3$. In general $f(\tau)=-\sin k\tau$, $k>0$, gives the factor $k$ and the angle
+$\pi/2-\pi/(2k)$.
+
+\tierP\ (\texttt{tangent\_\allowbreak equation.py}.)
+
+\esrule
+
+\section*{The use of AI}
+
+Large language models were used in the work on this paper. In December 2026 Anthropic's Claude,
+through Claude Code, reviewed this paper and corrected what the review showed to be wrong. It
+also proved in Lean the statements that the README file in \texttt{lean/AstroidTower}, in the
+repository \href{https://github.com/johnzfitch/lean-proofs}{\texttt{lean-proofs}}, lists as proved. On 25~December 2026, at my request, it rewrote the
+text to make it simpler to read. The proof of \Cref{prop:euler-curve} is by Claude.
+Responsibility for the content, and for any error that remains, is mine.
+
+\appendix
+\section{What the scripts check}
+
+The scripts are in the folder \texttt{code/}, with their stored output. The exact verifications use
+\texttt{sympy} rationals and symbolic series. They support the computations behind the statements tiered
+\emph{proved}:
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \texttt{harmonic\_envelope\_law.py}: \Cref{thm:lame-envelope} and \Cref{thm:tower-orbit} (the split
+        verified parametrically at five index pairs).
+  \item \texttt{envelope\_ellipses.py}: \Cref{bcor:astroid-envelope} and \Cref{prop:cusp-constant}, step~2.
+  \item \texttt{cusp\_invariant\_derivation.py}: \Cref{prop:cusp-constant}, step~1.
+  \item \texttt{amstein\_map.py}: \Cref{prop:cusp-constant}, step~3, \Cref{prop:laurent-tower} and
+        \Cref{lem:intrinsic-ellipse}.
+  \item \texttt{grant\_gift.py}: \Cref{prop:volume-tower}.
+  \item \texttt{zoomed\_out.py}, \texttt{discovery\_dump.py}: the volume hierarchy, and the dimension
+        $n_{\mathrm{break}} = p+1$ at which the mean of $\sum|x_i|^p$ over the cube $[-1,1]^n$, namely
+        $n/(p+1)$, reaches $1$.
+  \item \texttt{zack\_bridge\_check.py}: the series of \Cref{prop:separation} to order four.
+  \item \texttt{euler\_curve.py}: the identities in the proof of \Cref{prop:euler-curve}.
+  \item \texttt{tangent\_equation.py}: \Cref{sec:tangent}.
+  \item \texttt{level3\_bridge\_check.py}: the intended negative result that the astroid is not literally the
+        modular curve $X(3)$.
+\end{itemize}
+
+\noindent The numerical checks are \texttt{mordell\_\allowbreak real\_\allowbreak axis.py} (the chamber sum cut
+off at $80$ terms, good to $4\cdot10^{-3}$), \texttt{hermite\_\allowbreak mordell\_\allowbreak hand\_\allowbreak
+check.py} and \texttt{modular\_\allowbreak defect\_\allowbreak check.py} (the half-lattice decomposition and its
+defect), and \texttt{chamber\_\allowbreak kernel\_\allowbreak checks.py} (\Cref{prop:separation} and
+\Cref{lem:clothoid-kernel} by direct quadrature).
+
+\bibliographystyle{plainnat}
+\bibliography{astroid_tower}
+
+\end{document}

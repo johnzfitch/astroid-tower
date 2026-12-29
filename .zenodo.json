@@ -1,0 +1,34 @@
+{
+  "title": "The Astroid Tower: Lamé's envelope law, harmonic index composition, and the classical architecture of a four-cusped curve",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>A ladder of length 1 slides down a wall. The envelope of its positions, together with its mirror images, is the regular astroid |x|<sup>2/3</sup> + |y|<sup>2/3</sup> = 1. The ellipses on the same axes whose two semi-axes add up to 1 have the same envelope. Both facts come from a theorem that Lamé proved in 1818: if the semi-axes of a family of Lamé curves of index m move on a Lamé curve of index n, the envelope is a Lamé curve of index μ with 1/μ = 1/m + 1/n.</p><p>We use the theorem again and again, starting with the circle. This gives a sequence of curves, the tower, with the indices p<sub>k</sub> = 2/(2k+1). The astroid is the first curve after the circle, and one formula gives the volumes of the n-dimensional bodies with these indices. We also meet the astroid as a hypocycloid, as the image of the unit circle under a Laurent map, as a curve whose natural equation is that of a conic, and as a projective sextic. Its evolute is an astroid again, twice as large and turned by 45°. Each formal statement is marked as proved in this work or as classical, with its source.</p><p>This record has the paper (PDF and LaTeX source) with its code and stored outputs. Lean 4 proofs of results of the paper are in the repository <a href=\"https://github.com/johnzfitch/lean-proofs\">lean-proofs</a>. The paper is licensed CC BY 4.0; the code is MIT-licensed, as stated in the LICENSE file.</p>",
+  "creators": [
+    {
+      "name": "Fitch, John Zachary",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0007-7953-1531"
+    }
+  ],
+  "version": "v1.0.0",
+  "publication_date": "2026-12-28",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "astroid",
+    "Lamé curve",
+    "envelope",
+    "hypocycloid",
+    "plane curves",
+    "evolute",
+    "history of mathematics"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/johnzfitch/lean-proofs",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

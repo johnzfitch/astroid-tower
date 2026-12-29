@@ -1,0 +1,178 @@
+==============================================================================
+The coefficients  a_k = (2k+1)!! / 2^k
+==============================================================================
+  k = 0:  a_0 = 1   (= 1)
+  k = 1:  a_1 = 3/2   (= 3/2)
+  k = 2:  a_2 = 15/4   (= 15/4)
+  k = 3:  a_3 = 105/8   (= 105/8)
+  k = 4:  a_4 = 945/16   (= 945/16)
+  k = 5:  a_5 = 10395/32   (= 10395/32)
+
+==============================================================================
+Volumes V_n^{(k)} for small n and k -- exact symbolic forms
+==============================================================================
+
+   n  k=0  k=1  k=2  k=3
+------------------------------------------------------------------------------
+n = 1:
+    k = 0:  V = 2
+    k = 1:  V = 2
+    k = 2:  V = 2
+    k = 3:  V = 2
+
+n = 2:
+    k = 0:  V = pi
+    k = 1:  V = 3*pi/8
+    k = 2:  V = 15*pi/128
+    k = 3:  V = 35*pi/1024
+
+n = 3:
+    k = 0:  V = 4*pi/3
+    k = 1:  V = 4*pi/35
+    k = 2:  V = 20*pi/3003
+    k = 3:  V = 140*pi/415701
+
+n = 4:
+    k = 0:  V = pi**2/2
+    k = 1:  V = 9*pi**2/1280
+    k = 2:  V = 25*pi**2/458752
+    k = 3:  V = 1225*pi**2/3598712832
+
+n = 5:
+    k = 0:  V = 8*pi**2/15
+    k = 1:  V = 24*pi**2/25025
+    k = 2:  V = 40*pi**2/52055003
+    k = 3:  V = 392*pi**2/850949508123
+
+n = 6:
+    k = 0:  V = pi**3/6
+    k = 1:  V = 9*pi**3/286720
+    k = 2:  V = 125*pi**3/58778976256
+    k = 3:  V = 8575*pi**3/85700265595895808
+
+n = 7:
+    k = 0:  V = 16*pi**3/105
+    k = 1:  V = 144*pi**3/56581525
+    k = 2:  V = 400*pi**3/32430631254021
+    k = 3:  V = 3920*pi**3/101746690738892800029
+
+n = 8:
+    k = 0:  V = pi**4/24
+    k = 1:  V = 27*pi**4/504627200
+    k = 2:  V = 625*pi**4/38882527909249024
+    k = 3:  V = 60025*pi**4/20781576699118483968884736
+
+==============================================================================
+Sanity check: k = 0 gives Grant's formula
+==============================================================================
+  n = 2:  V_n^{(0)} = pi,  Grant's pi^1/((2/2)!) = pi,  diff = 0
+  n = 4:  V_n^{(0)} = pi**2/2,  Grant's pi^2/((4/2)!) = pi**2/2,  diff = 0
+  n = 6:  V_n^{(0)} = pi**3/6,  Grant's pi^3/((6/2)!) = pi**3/6,  diff = 0
+  n = 100:  V_n^{(0)} = pi**50/30414093201713378043612608166064768844377641568960512000000000000,  Grant's pi^50/((100/2)!) = pi**50/30414093201713378043612608166064768844377641568960512000000000000,  diff = 0
+
+==============================================================================
+Astroid case (k = 1):  the cubic-cover body
+==============================================================================
+  n = 2:  V_n^{(1)} = 3*pi/8
+  n = 4:  V_n^{(1)} = 9*pi**2/1280
+  n = 6:  V_n^{(1)} = 9*pi**3/286720
+
+  V_2^{(1)} should be 3 pi / 8 (classical astroid area). Match: True
+
+==============================================================================
+The astroid / ball ratio is RATIONAL at every integer n
+(both have pi^{n/2}, so it cancels)
+==============================================================================
+
+   n                         V_n^(1) / V_n^(0)            simplified
+   1                                         1                     1
+   2                                       3/8                   3/8
+   3                                      3/35                  3/35
+   4                                     9/640                 9/640
+   5                                    9/5005                9/5005
+   6                                 27/143360             27/143360
+   7                                27/1616615            27/1616615
+   8                               81/63078400           81/63078400
+
+==============================================================================
+Knight's move:  V_n^{(k)} / V_{n-2}^{(k)} has 2k+1 factors in denominator
+==============================================================================
+
+At n = 8 (so the recurrence is well-defined):
+
+  k = 0 (p = 2/1):  V_8 / V_6 = pi/4
+  k = 1 (p = 2/3):  V_8 / V_6 = 3*pi/1760
+  k = 2 (p = 2/5):  V_8 / V_6 = 5*pi/661504
+  k = 3 (p = 2/7):  V_8 / V_6 = 7*pi/242491392
+
+==============================================================================
+Boundary smoothness in 2D:  k = 0 is the unique smooth member
+==============================================================================
+
+The 2D L^p curve  |x|^p + |y|^p = 1  has these local behaviours near the
+axis intersection (1, 0):
+
+   p = 2 (k=0, ball):    smooth disk, no cusp
+   p = 2/3 (k=1, astroid): cusp with y^2 ~ (8/27) (1-x)^3   [Puiseux exp 3/2]
+   p = 2/5 (k=2):        cusp with y^2 ~ (2/5)^5 (1-x)^5    [Puiseux exp 5/2]
+   p = 2/7 (k=3):        cusp with y^2 ~ (2/7)^7 (1-x)^7    [Puiseux exp 7/2]
+   ...
+   p = 2/(2k+1):         cusp with y^2 ~ (2/(2k+1))^(2k+1) (1-x)^(2k+1)
+                         [Puiseux exp (2k+1)/2]
+
+The Puiseux exponent at the cusp is exactly (2k+1)/2.  This matches the
+Gamma argument scaling (2k+1)n/2 in the volume formula.
+
+That correspondence is the unifying statement:
+
+    Puiseux exponent at cusp = Gamma scaling in volume formula = (2k+1)/2.
+
+The integer 2k+1 is THE invariant of the family.
+
+==============================================================================
+Numerical: V_n^{(k)} at n = 100 for each k
+==============================================================================
+
+   k    2k+1                     V_100^{(k)}       log10(V/V_cube)
+----------------------------------------------------------------------
+   0       1                         ~10^-40                 -69.7
+   1       3                        ~10^-220                -250.4
+   2       5                        ~10^-410                -440.4
+   3       7                        ~10^-603                -633.5
+   4       9                        ~10^-798                -828.4
+   5      11                        ~10^-994               -1024.2
+   6      13                       ~10^-1191               -1220.7
+   7      15                       ~10^-1388               -1417.7
+
+==============================================================================
+THE PUNCHLINE FOR GRANT
+==============================================================================
+
+Grant's beautiful formula
+
+    V_ball(n)  =  pi^{n/2} / (n/2)!
+
+extends to a discrete infinite family parameterized by  k = 0, 1, 2, 3, ...
+
+    V_n^{(k)}  =  a_k^n  *  pi^{n/2}  /  ((2k+1)n/2)!,
+                 where  a_k = (2k+1)!! / 2^k.
+
+  k = 0:  ball,            a_0 = 1.            V = pi^{n/2} / (n/2)!
+  k = 1:  astroid,         a_1 = 3/2.          V = (3/2)^n pi^{n/2} / (3n/2)!
+  k = 2:  super-astroid,   a_2 = 15/4.         V = (15/4)^n pi^{n/2} / (5n/2)!
+  k = 3:  hyper-astroid,   a_3 = 105/8.        V = (105/8)^n pi^{n/2} / (7n/2)!
+
+The integer  2k+1  controls everything:
+  - The Gamma argument is multiplied by (2k+1).
+  - The knight's move recurrence has (2k+1) factors in its denominator.
+  - The Puiseux exponent at each cusp is (2k+1)/2.
+  - The boundary smoothness fails for k >= 1.
+
+The ball  k = 0  is the UNIQUE smooth case.
+
+Grant's formula is the simplest member of an infinite tower of beautiful
+formulas, each governed by the next odd integer 1, 3, 5, 7, 9, ...
+The whole tower lives inside the one master expression
+
+    V_n^{(k)}  =  ((2k+1)!! / 2^k)^n  *  pi^{n/2}  /  ((2k+1)n/2)!.
+

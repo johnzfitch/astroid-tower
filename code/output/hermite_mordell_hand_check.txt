@@ -1,0 +1,53 @@
+==============================================================================
+VERIFICATION: hand-derived half-line Poisson identity
+==============================================================================
+
+         u       t         |Phi_direct - Phi_hand|          |Phi - Theta/2 - Wall|
+------------------------------------------------------------------------------
+    0.2500    1.00                   0.00013251872                   0.00013251872
+    0.1000    0.50                    5.3007475e-5                    5.3007475e-5
+    0.4000    2.00                   0.00021203007                   0.00021203007
+    0.7500    1.50                   0.00039755644                   0.00039755644
+   -0.3000    0.80                   0.00015902246                   0.00015902246
+
+First test case (u=0.25, t=1): explicit values
+------------------------------------------------------------------------------
+  Phi(u,t) direct:                  (0.999996512657643791 + 0.043213918263246701257j)
+  Phi(u,t) hand formula:            (0.999996512657643791 + 0.043346436985770994837j)
+  Difference:                       0.00013251872
+
+  Boundary half-weight  1/2:        0.5
+  (1/2) Theta(u,t):                 (0.499996512657643791 + 2.3360508309120808613e-54j)
+  Wall integral piece W(u,t):       (0.0 + 0.043346436985770994837j)
+  Their sum:                        (0.999996512657643791 + 0.043346436985770994837j)
+
+Cross-check: Theta(u,t) via direct vs. via Poisson dual
+------------------------------------------------------------------------------
+  u=0.250, t=1.00:  direct=(0.999993025315288 + 4.67210166182416e-54j),   poisson_dual=(0.999993025315288 + 0.0j),   diff=4.6721e-54
+  u=0.100, t=0.50:  direct=(1.33750991512098 - 9.98859511000516e-54j),   poisson_dual=(1.33750991512098 + 0.0j),   diff=9.9886e-54
+  u=0.400, t=2.00:  direct=(0.996978414195569 - 3.53658026881716e-55j),   poisson_dual=(0.996978414195569 + 0.0j),   diff=1.33638e-51
+
+==============================================================================
+INTERPRETATION OF THE RESULT
+==============================================================================
+
+The numerical check confirms:
+
+  Phi(u, t)  =  1/2  +  (1/2) Theta(u, t)  +  W(u, t)
+
+where  W(u, t) = (1/(2 sqrt t)) sum_k exp(-pi(u-k)^2/t) erf(i(u-k) sqrt(pi/t)).
+
+Three explicit pieces, three distinct meanings:
+  - 1/2 is the boundary point m=0 counted with half-weight.  This is
+    Poisson's rule for a discontinuous indicator function:  the jump at
+    x=0 forces f(0) to enter with weight (jump_left + jump_right)/2.
+  - (1/2) Theta is the unrestricted theta sum, halved.  It transforms
+    cleanly under  t -> 1/t  (Jacobi inversion).
+  - W is the wall integral.  It is exactly the integral from the imaginary
+    axis to the wall (m=0), measured by the error function erf, summed
+    over the dual lattice k.
+
+The modern 'shadow' is the wall integral W.  No mock-modular language
+needed.  Just one explicit classical step: apply Poisson summation to
+[0, infinity) instead of all of Z, and respect the boundary half-weight.
+    

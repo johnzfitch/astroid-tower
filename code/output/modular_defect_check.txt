@@ -1,0 +1,63 @@
+============================================================================
+1.  Full Theta(u, t)  =  (1/sqrt t) exp(-pi u^2/t) Theta(-i u/t, 1/t)?
+============================================================================
+  u=0.0, t=1.0:  Theta=(1.086434811213308 + 0.0j),   Jacobi image=(1.086434811213308 + 0.0j),   diff=0.0
+  u=0.25, t=1.0:  Theta=(0.9999930253152876 - 1.487083242953579e-33j),   Jacobi image=(0.9999930253152876 + 0.0j),   diff=9.862e-32
+  u=0.25, t=2.0:  Theta=(0.9999999999756769 - 7.193766648284358e-35j),   Jacobi image=(0.9999999999756769 + 0.0j),   diff=9.861e-32
+  u=0.1, t=0.5:  Theta=(1.337509915120982 - 2.920358895632555e-33j),   Jacobi image=(1.337509915120982 + 0.0j),   diff=3.944e-31
+  u=0.4, t=3.0:  Theta=(0.9998694254376956 + 1.366620205073594e-36j),   Jacobi image=(0.9998694254376956 + 0.0j),   diff=1.972e-31
+
+============================================================================
+2.  Half Phi(u, t)  vs  (1/sqrt t) exp(-pi u^2/t) Phi(-i u/t, 1/t)?
+============================================================================
+  u=0.0, t=1.0:  Phi=(1.04321740561 + 0.0j),   Jacobi image=(1.04321740561 + 0.0j),   DEFECT=(0.0 + 0.0j)
+  u=0.25, t=1.0:  Phi=(0.999996512658 + 0.0432139182632j),   Jacobi image=(0.992611107043 + 0.0j),   DEFECT=(0.0073854056 + 0.043213918j)
+  u=0.25, t=2.0:  Phi=(0.999999999988 + 0.00186744273171j),   Jacobi image=(0.938998368464 + 0.0j),   DEFECT=(0.061001632 + 0.0018674427j)
+  u=0.1, t=0.5:  Phi=(1.16875495756 + 0.123965282284j),   Jacobi image=(1.33680404594 + 0.0j),   DEFECT=(-0.16804909 + 0.12396528j)
+  u=0.4, t=3.0:  Phi=(0.999934712719 + 4.74339862949e-5j),   Jacobi image=(0.924340981302 + 0.0j),   DEFECT=(0.075593731 + 4.7433986e-5j)
+
+============================================================================
+3.  The defect at u = 0 is purely the boundary 1/2:
+============================================================================
+
+At u = 0:
+    Phi(0, t) = 1/2 + (1/2) Theta(0, t).
+    Phi(0, 1/t) = 1/2 + (1/2) Theta(0, 1/t).
+Since Theta transforms cleanly:  Theta(0, t) = (1/sqrt t) Theta(0, 1/t).
+So  Phi(0, t) - (1/sqrt t) Phi(0, 1/t) = 1/2 - 1/(2 sqrt t).
+That is, the defect is  (1 - 1/sqrt t)/2,  a pure boundary contribution
+independent of any wall integral.  Check:
+
+  t=0.5:  defect=(-0.2071067811865475 + 0.0j),   predicted=(1 - 1/sqrt t)/2=-0.2071067811865475,   err=0.0
+  t=1.0:  defect=(0.0 + 0.0j),   predicted=(1 - 1/sqrt t)/2=0.0,   err=0.0
+  t=2.0:  defect=(0.1464466094067262 + 0.0j),   predicted=(1 - 1/sqrt t)/2=0.1464466094067262,   err=9.861e-32
+  t=3.0:  defect=(0.2113248654051871 + 0.0j),   predicted=(1 - 1/sqrt t)/2=0.2113248654051871,   err=4.93e-32
+
+============================================================================
+4.  At u != 0, the defect is NOT a pure boundary term.
+============================================================================
+
+Recall the decomposition  Phi(u, t) = 1/2 + (1/2) Theta(u, t) + W(u, t).
+Jacobi inversion takes Theta(u, t) cleanly to its dual.  The genuine
+mock-modular content is in  W.  We isolate W and look at how it
+transforms under  t -> 1/t.
+
+W(u, t) and its dual W(u, 1/t) for u = 0.25:
+       t                         W(u, t)                       W(u, 1/t)
+    0.50         (0.0 + 0.207918630195j)       (0.0 + 0.00190722152533j)
+    1.00        (0.0 + 0.0432536970553j)        (0.0 + 0.0432536970553j)
+    2.00       (0.0 + 0.00190722152533j)         (0.0 + 0.207918630195j)
+    3.00       (0.0 + 0.00012047831277j)         (0.0 + 0.350878886456j)
+
+
+The two W values are NOT related by a simple modular scaling.  They are
+two faces of the same modular orbit, and the non-trivial relation between
+them IS the classical Mordell identity (1933):
+
+    W(u, t) + (modular image of W(u, t))  =  (some explicit theta correction).
+
+The non-holomorphic 'shadow' of modern mock-modular language is the
+explicit Mordell integral that makes this identity exact.  No modular
+form, no shadow, no anomaly cocycle.  Just:  a half-lattice fails Jacobi
+inversion, and the defect is exactly W.
+

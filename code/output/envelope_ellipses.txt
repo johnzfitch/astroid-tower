@@ -1,0 +1,68 @@
+F(x, y, alpha): y**2/(a - alpha)**2 - 1 + x**2/alpha**2
+dF/d_alpha:     2*y**2/(a - alpha)**3 - 2*x**2/alpha**3
+
+From dF/d_alpha = 0:  y^2 = x**2*(a - alpha)**3/alpha**3
+F after substitution: a*x**2/alpha**3 - 1
+alpha(x) solutions: [a**(1/3)*x**(2/3)]
+
+Check at a = 1:
+  Envelope equation (raw):  a^{1/3}(x^{2/3} + y^{2/3}) = a, i.e.  x^{2/3} + y^{2/3} = a^{2/3}
+
+================================================================
+Numerical check: each ellipse touches the astroid tangentially
+================================================================
+
+   alpha        tangent point (x, y)      |astroid eq|
+------------------------------------------------------------
+   0.050  ( 0.011180,  0.925945)          0.00e+00
+   0.150  ( 0.058095,  0.783661)          0.00e+00
+   0.250  ( 0.125000,  0.649519)          0.00e+00
+   0.350  ( 0.207063,  0.524047)          0.00e+00
+   0.450  ( 0.301869,  0.407891)          0.00e+00
+   0.550  ( 0.407891,  0.301869)          0.00e+00
+   0.650  ( 0.524047,  0.207063)          0.00e+00
+   0.750  ( 0.649519,  0.125000)          0.00e+00
+   0.850  ( 0.783661,  0.058095)          0.00e+00
+   0.950  ( 0.925945,  0.011180)          0.00e+00
+
+All tangent points satisfy  x^(2/3) + y^(2/3) = 1  to machine precision.
+
+================================================================
+Structural pattern: parameter space vs cusp locus
+================================================================
+
+Parameter space:  alpha in closed interval [0, a].
+                  Interior alpha in (0, a):  E_alpha is a smooth ellipse.
+                  Boundary alpha in {0, a}:  E_alpha degenerates to a
+                                              line segment.
+
+  alpha = 0   ->  ellipse collapses to the y-axis segment [(-a, -a),(0, a)]
+                  Endpoints  (0, +a)  and  (0, -a).
+  alpha = a   ->  ellipse collapses to the x-axis segment [(-a, 0),(a, 0)]
+                  Endpoints  (+a, 0)  and  (-a, 0).
+
+The cusp locus of the astroid is  {(+a, 0), (-a, 0), (0, +a), (0, -a)},
+exactly the union of endpoints of the two degenerate segments.
+
+Map  partial(parameter space) -> cusp locus:
+  alpha = 0   ->  {(0, +a), (0, -a)}   (two cusps)
+  alpha = a   ->  {(+a, 0), (-a, 0)}   (two cusps)
+
+So  |partial(parameter)| = 2,  |cusps| = 4,  1-to-2 covering.
+
+In the language of moduli with boundary:
+  - The smooth interior of the moduli space parametrizes generic objects
+    (genuine ellipses) and the envelope construction gives the smooth
+    portion of the resulting singular curve.
+  - The boundary of the moduli space parametrizes degenerate objects
+    (line segments, area = 0) and the envelope construction sends them
+    to the cusps.
+
+This is precisely the architectural pattern:
+        smooth family  +  degenerate boundary  =  singular envelope.
+
+The cusps are not arbitrary -- they are the IMAGES of the boundary
+degenerations of the smooth family.  The cusps' geometric singularity
+(semicubical, y^2 ~ (8/27) delta^3) is the geometric record of the
+moduli-space boundary degeneration.
+

@@ -1,0 +1,100 @@
+==========================================================================================
+THREE VOLUME FORMULAS — the zoomed-out picture
+==========================================================================================
+
+Ball:      V_ball(n)    = (sqrt pi)^n / Gamma(n/2 + 1)          [Grant's formula]
+Astroid:   V_astroid(n) = ((3/2) sqrt pi)^n / Gamma(3n/2 + 1)   [cubic cover tripling]
+Cube:      V_cube(n)    = 2^n
+
+   n            V_ball         V_astroid            V_cube       ball/cube    astroid/cube    astroid/ball
+------------------------------------------------------------------------------------------------------
+   1      2.000000e+00      2.000000e+00                 2    1.000000e+00    1.000000e+00    1.000000e+00
+   2      3.141593e+00      1.178097e+00                 4    7.853982e-01    2.945243e-01    3.750000e-01
+   3      4.188790e+00      3.590392e-01                 8    5.235988e-01    4.487990e-02    8.571429e-02
+   4      4.934802e+00      6.939566e-02                16    3.084251e-01    4.337228e-03    1.406250e-02
+   5      5.263789e+00      9.465355e-03                32    1.644934e-01    2.957923e-04    1.798202e-03
+   6      5.167713e+00      9.732718e-04                64    8.074551e-02    1.520737e-05    1.883371e-04
+   8      4.058712e+00      5.211858e-06               256    1.585434e-02    2.035882e-08    1.284116e-06
+  10      2.550164e+00      1.349467e-08              1024    2.490395e-03    1.317839e-11    5.291688e-09
+  20      2.580689e-02      1.173988e-24           1048576    2.461137e-08    1.119603e-30    4.549128e-23
+  50      1.730219e-13      6.897601e-89  1125899906842624    1.536743e-28   6.126300e-104    3.986547e-76
+ 100      2.368202e-40     5.125381e-221  1267650600228229401496703205376    1.868182e-70   4.043212e-251   2.164250e-181
+
+==========================================================================================
+THE PUNCHLINE
+==========================================================================================
+
+Grant showed:   ball / cube  =  pi^{n/2} / (n/2)!   --> 0  as  n --> infinity.
+
+The astroid adds a SECOND ratio:
+
+    astroid / cube  =  ((3/2) sqrt pi)^n / (3n/2)!   --> 0  MUCH FASTER.
+
+Why faster?  The Gamma argument is TRIPLED: (3n/2)! vs (n/2)!.
+
+That tripling comes from the cubic cover:  the map (u_1, ..., u_n) -> (u_1^3, ..., u_n^3)
+replaces the exponent 2 (ball) with 2/3 (astroid) in the Lame norm, and the
+inverse exponent 3/2 appears in the Gamma argument as  n * (3/2)  =  3n/2.
+
+So the hierarchy is:
+
+    astroid body  <<  ball  <<  cube
+
+and the RATIO  astroid / ball  measures how much "extra corner" there is
+beyond what the ball already tells you:
+
+   n      astroid/ball                                      interpretation
+----------------------------------------------------------------------------
+   2        0.37500000  astroid is 37.5000% of ball
+   3        0.08571429  astroid is 8.5714% of ball
+   5        0.00179820  astroid is 0.1798% of ball
+  10        0.00000001  astroid is 0.0000% of ball
+  20        0.00000000  astroid is 0.0000% of ball
+  50        0.00000000  astroid is 0.0000% of ball
+ 100        0.00000000  astroid is 0.0000% of ball
+
+==========================================================================================
+VERIFICATION: n = 2 astroid area = 3 pi / 8
+==========================================================================================
+V_astroid(2)      = 1.1780972450961724644
+3 pi / 8          = 1.1780972450961724644
+Match: True
+
+VERIFICATION: n = 100, Grant's pi^50 / 50!
+V_ball(100)       = 2.36820210188283e-40
+pi^50 / 50!       = 2.36820210188283e-40
+Match: True
+
+==========================================================================================
+THE FORMULA WORTH SHARING
+==========================================================================================
+
+Grant's formula says:
+
+    V_ball(n)  =  pi^{n/2} / (n/2)!
+
+The companion formula for the astroid body (= the region NOT in any corner) is:
+
+    V_astroid(n)  =  ((3/2) sqrt pi)^n / (3n/2)!
+
+SAME structure.  The "3/2" appears because:
+  - The ball uses L^2 norm (exponent 2).
+  - The astroid uses L^{2/3} norm (exponent 2/3).
+  - The Gamma argument is  n / p  where p is the Lame exponent.
+  - For ball:  n / 2.   For astroid:  n / (2/3) = 3n/2.
+
+So the cubic cover TRIPLES the Gamma argument.  That tripling is why
+corners dominate even faster than the shrinking ball suggests.
+
+General Lame body with exponent p:
+
+    V_Lame(n, p)  =  (2 Gamma(1 + 1/p))^n / Gamma(n/p + 1)
+
+This is a one-parameter family interpolating between:
+    p = 1:    cross-polytope (diamond)
+    p = 2:    ball (Grant's formula)
+    p = 2/3:  astroid body
+    p -> inf: cube
+
+Each gives a different "shell" measuring distance from the corners.
+

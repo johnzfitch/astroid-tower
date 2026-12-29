@@ -1,0 +1,70 @@
+======================================================================
+Claim 1.  The implicit sextic via the cleaner algebraic identity
+======================================================================
+(u^2+v^2)^3 - u^6 - v^6           = 3*u**4*v**2 + 3*u**2*v**4
+3 u^2 v^2 (u^2 + v^2)             = 3*u**4*v**2 + 3*u**2*v**4
+Equal? True
+
+On the unit circle u^2+v^2=1, this gives  1 - X^2 - Y^2 = 3 u^2 v^2.
+Cubing:  (1 - X^2 - Y^2)^3 = 27 X^2 Y^2.
+
+Spot check at theta = pi/6:  F = 0   (expected 0)
+
+======================================================================
+Claim 2.  Cusp invariant Y^2 = (8/27) delta^3 + (4/27) delta^4 + O(delta^5)
+======================================================================
+Y^2 as series in delta:
+   8*delta**3/27
+   4*delta**4/27
+   22*delta**5/243
+
+Leading coefficient = 8/27?  True
+delta^4 coefficient = 4/27?  True
+
+======================================================================
+Claim 3.  J_+ Taylor expansion in b carries pi and t
+======================================================================
+J_+(b, t) =
+   1/(2*sqrt(t))
+   -b/(2*t)
+   pi*b**2/(8*t**(3/2))
+   -pi*b**3/(12*t**2)
+   pi**2*b**4/(64*t**(5/2))
+   -pi**2*b**5/(120*t**3)
+
+Coefficient-by-coefficient check against Zack's formula:
+   b^0:  predicted = 1/(2*sqrt(t))
+         actual    = 1/(2*sqrt(t))
+         match? True
+
+   b^1:  predicted = -1/(2*t)
+         actual    = -1/(2*t)
+         match? True
+
+   b^2:  predicted = pi/(8*t**(3/2))
+         actual    = pi/(8*t**(3/2))
+         match? True
+
+   b^3:  predicted = -pi/(12*t**2)
+         actual    = -pi/(12*t**2)
+         match? True
+
+   b^4:  predicted = pi**2/(64*t**(5/2))
+         actual    = pi**2/(64*t**(5/2))
+         match? True
+
+======================================================================
+The categorical distinction in one observation:
+======================================================================
+
+Y^2(delta) is a Puiseux series with RATIONAL coefficients:
+  Y^2 = (8/27) delta^3 + (4/27) delta^4 + (22/243) delta^5 + ...
+  No pi, no t, no transcendental constants.
+
+J_+(b, t) is a Taylor series in b with TRANSCENDENTAL coefficients:
+  J_+ = 1/(2 sqrt t) - b/(2t) + pi b^2/(8 t^{3/2}) - pi b^3/(12 t^2) + ...
+  Every coefficient past the linear term carries a pi or pi^2.
+
+A rational number on the algebraic side cannot equal a coefficient on the
+analytic side without an explicit transcendence-eliminating projection.
+

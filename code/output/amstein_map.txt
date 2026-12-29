@@ -1,0 +1,66 @@
+========================================================================
+1. w(e^{i omega}) = cos^3 omega + i sin^3 omega
+========================================================================
+  x(omega) = 0 + cos^3(omega)
+  y(omega) = 0 + sin^3(omega)
+  (both residues should be 0)
+
+========================================================================
+2. Level curve rho = 3^{-1/4}: four-petal rose r = (3/(2*3^{1/4})) cos 2u
+========================================================================
+  r^2(omega) = 3*sqrt(3)*(cos(4*omega) + 1)/8
+    omega=0.1:  r=1.11703434024,  c*cos(2 theta)=1.11703434024,  match=True
+    omega=0.3:  r=0.940679179271,  c*cos(2 theta)=0.940679179271,  match=True
+    omega=0.5:  r=0.615811459558,  c*cos(2 theta)=0.615811459558,  match=True
+    omega=0.9:  r=0.258954389104,  c*cos(2 theta)=-0.258954389104,  match=True
+    omega=1.2:  r=0.840447089165,  c*cos(2 theta)=-0.840447089165,  match=True
+  Rose confirmed: True.  c = 3/(2*3^(1/4)) = 1.13975352848
+
+========================================================================
+3. THIRD DERIVATION of 8/27: boundary critical normal form of w
+========================================================================
+  w'(z) = 3/4 - 3/(4*zs**4)  -> zeros at z^4 = 1 (the four cusp preimages)
+  w''(1) = 3 ,  w'''(1) = -15
+  delta(omega) = 61*omega**6/240 - 7*omega**4/8 + 3*omega**2/2
+  Y(omega)     = 13*omega**7/120 - omega**5/2 + omega**3
+  lim Y^2/delta^3 = 8/27   (expected 8/27)
+
+========================================================================
+4. Equal-momentum condition: cusps on |z|=1 iff a*1 = b*3
+========================================================================
+  w' = 0  at  z^4 = 3b/a;  |z| = 1 requires  3b = a.
+  Amstein: a = 3/4, b = 1/4  ->  3b = 3/4 = a.  Cusps on the circle. CONFIRMED
+  (a > 3b: critical points inside the disk -> image curve is smooth;
+   a < 3b: critical circle outside -> curve self-intersects: loops.)
+    a=0.8, b=0.16 (tuned):  min boundary speed = 0.320000
+    a=0.85, b=0.15 (a>3b smooth):  min boundary speed = 0.400000
+    a=0.6, b=0.4 (a<3b loops):  min boundary speed = 0.600000
+
+========================================================================
+5. Tower w_n(z) = ((n-1) z + z^{1-n}) / n ;  cap = (n-1)/n
+========================================================================
+  n=2:  amplitudes (1/2, 1/2),  momentum match: 1/2 = 1/2,  cap = 1/2,  cusps = 2
+  n=3:  amplitudes (2/3, 1/3),  momentum match: 2/3 = 2/3,  cap = 2/3,  cusps = 3
+  n=4:  amplitudes (3/4, 1/4),  momentum match: 3/4 = 3/4,  cap = 3/4,  cusps = 4
+  n=5:  amplitudes (4/5, 1/5),  momentum match: 4/5 = 4/5,  cap = 4/5,  cusps = 5
+  n=6:  amplitudes (5/6, 1/6),  momentum match: 5/6 = 5/6,  cap = 5/6,  cusps = 6
+  n=7:  amplitudes (6/7, 1/7),  momentum match: 6/7 = 6/7,  cap = 6/7,  cusps = 7
+
+========================================================================
+6. Natural equation: rho^2 + 4 s^2 = (3/2)^2  (l = 1)
+========================================================================
+  rho = (3/2) sin 2phi,  s = -(3/4) cos 2phi  (arc from phi = pi/4)
+  rho^2 + 4 s^2 = 9/4  = (3/2)^2 = 9/4
+  -> (rho, s) trace an ELLIPSE with semi-axes 3/2 and 3/4.
+
+========================================================================
+7. Lame  intersect  hypocycloid = {astroid}: deltoid fails Lame form
+========================================================================
+  Symmetry obstruction: Lame curves have D_2 (in fact D_4 for A=B)
+  coordinate-reflection symmetry; the deltoid has D_3.  3 does not divide 4.
+  Hence no hypocycloid with n != 4 is a Lame curve, and p = 2/3 is the
+  unique Lame exponent giving a hypocycloid.  Intersection = {astroid}.
+
+  Numerical sanity (n=3 deltoid, test 4-fold symmetry fails):
+    point on deltoid: dist = 6.94e-07;  y-reflected point: dist = 6.94e-07
+    y-reflection NOT on curve -> no axis-aligned Lame form. CONFIRMED

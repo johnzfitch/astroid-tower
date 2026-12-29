@@ -1,0 +1,18 @@
+1. symbolic
+  mu' = (1/t-1) tan(mu): True
+  E'/E = (z^2-1)/(z^2+1): True
+  coefficient of 1   is -z f h_z/h: True
+  coefficient of 1/t is m + z f (h_z/h - k_z): True
+  h_z/h = -n/z
+  k_z = m/(z + 1) + m/(z - 1) - (m + n)/z
+  residues of k_z at z = 0, 1, -1: [-m - n, m, m]
+2. numerical, a = 1.3, c = 0.7
+  p = a log(rho/c)   largest error 8.27e-40
+  t = rho sin(mu)/a  largest error 6.43e-40
+  x+iy = rho E       largest error 2.31e-41
+  (Ez)^2 from y'     largest error 1.95e-41
+  z'/z               largest error 7.23e-40
+  E'/E               largest error 2.46e-41
+3. smallest singular value of the matrix of monomials of degree <= 3 (columns scaled)
+  Euler curve: 2.93e-19
+  y = e^x    : 8.22e-124 (this one satisfies y' = y)
